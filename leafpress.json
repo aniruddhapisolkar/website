@@ -8,9 +8,9 @@
   },
   "theme": {
     "preset": "quiet",
-    "fontHeading": "JetBrains Mono",
-    "fontBody": "JetBrains Mono",
-    "fontMono": "JetBrains Mono",
+    "fontHeading": "Inter",
+    "fontBody": "Inter",
+    "fontMono": "Inter",
     "accent": "#c8c8cc",
     "background": {
       "light": "#0a0a0b",
@@ -21,16 +21,16 @@
     "listColumns": 1,
     "fonts": [
       {
-        "family": "JetBrains Mono",
-        "file": "static/fonts/jetbrains-mono/JetBrainsMono-Roman.woff2",
-        "weight": "100 800",
+        "family": "Inter",
+        "file": "static/fonts/inter/Inter-normal.woff2",
+        "weight": "100 900",
         "style": "normal",
         "display": "swap"
       },
       {
-        "family": "JetBrains Mono",
-        "file": "static/fonts/jetbrains-mono/JetBrainsMono-Italic.woff2",
-        "weight": "100 800",
+        "family": "Inter",
+        "file": "static/fonts/inter/Inter-italic.woff2",
+        "weight": "100 900",
         "style": "italic",
         "display": "swap"
       }

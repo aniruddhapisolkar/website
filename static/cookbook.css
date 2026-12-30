@@ -85,7 +85,7 @@ body.cookbook-article .lp-main {
 .cookbook-card-title {
   margin-top: 0.78rem;
   color: var(--ink-muted, #8e8e93);
-  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-family: var(--font-sans, "Inter", system-ui, -apple-system, sans-serif);
   font-size: 0.9rem;
   font-style: italic;
   letter-spacing: 0.005em;

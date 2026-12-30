@@ -135,7 +135,7 @@ body.lp-body:has(.arc-carousel) {
   margin: 0 0 0.4em;
   padding: 0;
   border: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: clamp(1.5725rem, 2.38vw, 2.89rem);
   font-weight: 400;
   letter-spacing: -0.025em;
@@ -147,7 +147,7 @@ body.lp-body:has(.arc-carousel) {
   margin: 0.85em 0 0.35em;
   padding: 0;
   border: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: clamp(1.2325rem, 1.8275vw, 2.0825rem);
   font-weight: 400;
   font-style: italic;

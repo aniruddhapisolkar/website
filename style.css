@@ -18,13 +18,14 @@
   --selection-bg: #38383d;
 
   /* Typography & rhythm tokens */
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-sans);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Leafpress token mapping */
-  --lp-font-heading: var(--font-mono);
-  --lp-font-body: var(--font-mono);
-  --lp-font-mono: var(--font-mono);
+  --lp-font-heading: var(--font-sans);
+  --lp-font-body: var(--font-sans);
+  --lp-font-mono: var(--font-sans);
   --lp-bg: var(--paper-ground);
   --lp-text: var(--ink-primary);
   --lp-text-muted: var(--ink-muted);
@@ -80,9 +81,9 @@ body.lp-body {
   background-color: var(--paper-ground);
   background-image: none;
   color: var(--ink-primary);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--lp-font-base);
-  font-optical-sizing: none;
+  font-optical-sizing: auto;
   font-variant-ligatures: none;
   line-height: 1.72;
   -webkit-font-smoothing: antialiased;
@@ -108,8 +109,8 @@ h1, h2, h3, h4, h5, h6,
 button, input, textarea, select,
 code, pre, kbd, samp,
 .lp-search-kbd {
-  font-family: var(--font-mono);
-  font-optical-sizing: none;
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
 }
 
 /* Navigation — solid matte running header, zero glassmorphism */
@@ -388,7 +389,7 @@ code, pre, kbd, samp,
   background: transparent;
   border: 0;
   border-left: 1px solid var(--rule-strong);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-style: italic;
   color: var(--ink-muted);
 }
@@ -441,7 +442,7 @@ code, pre, kbd, samp,
 }
 
 .lp-copy-button {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--lp-font-xs);
   background-color: var(--paper-surface);
   color: var(--ink-muted);
