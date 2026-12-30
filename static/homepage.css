@@ -136,7 +136,7 @@ body.lp-body:has(.arc-carousel) {
   padding: 0;
   border: 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.5725rem, 2.38vw, 2.89rem);
+  font-size: clamp(1.415rem, 2.142vw, 2.601rem);
   font-weight: 400;
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -148,7 +148,7 @@ body.lp-body:has(.arc-carousel) {
   padding: 0;
   border: 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.2325rem, 1.8275vw, 2.0825rem);
+  font-size: clamp(1.109rem, 1.645vw, 1.874rem);
   font-weight: 400;
   font-style: italic;
   letter-spacing: -0.01em;
@@ -165,7 +165,7 @@ body.lp-body:has(.arc-carousel) {
 }
 
 .lp-content .arc-card-copy :is(p, li) {
-  font-size: clamp(1.0625rem, 1.5725vw, 1.683rem);
+  font-size: clamp(0.956rem, 1.415vw, 1.515rem);
   line-height: 1.38;
   color: var(--lp-text);
 }
