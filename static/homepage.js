@@ -10,8 +10,8 @@
   const copies = cards.map((card) => card.querySelector(".arc-card-copy"));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const count = cards.length;
-  const sliceCount = 36;
-  const cylinderDepth = 0.58; // R / D0: concave drum wrap strength.
+  const sliceCount = 12; // ~0.1px max curve error on desktop with 3x fewer GPU layers.
+  const cylinderDepth = 0.48; // R / D0: concave drum wrap strength.
   const maxTheta = 1.42; // Keep cards well clear of the camera plane.
   const dragFollowTau = 14;
   const wheelFollowTau = 55;
@@ -45,7 +45,6 @@
     for (let strip = 0; strip < sliceCount; strip++) {
       const slice = document.createElement("div");
       slice.className = "arc-card-slice";
-      slice.style.setProperty("--slice-width", String(1 / sliceCount));
       const face = copy.cloneNode(true);
       face.inert = true;
       face.removeAttribute("id");
@@ -53,7 +52,6 @@
       face.querySelectorAll("a").forEach((node, linkIdx) => {
         if (sliceLinkGroups[linkIdx]) sliceLinkGroups[linkIdx].push(node);
       });
-      face.style.setProperty("--slice-offset", String(-strip / sliceCount));
       slice.append(face);
       slicesWrap.append(slice);
       slices.push({ slice, face });
@@ -105,6 +103,7 @@
   let centerY = 0;
   let dragDistance = 0;
   let maxVisibleTheta = maxTheta;
+  let stripBounds = [];
   let samplePositions = [];
   let cornerInsets = [];
 
@@ -157,7 +156,6 @@
 
   function render() {
     if (!cardWidth || !cardHeight || !cylinderRadius) return;
-    const stripWidth = cardWidth / sliceCount;
     const halfCardTheta = cardWidth / (2 * cylinderRadius);
 
     cards.forEach((card, i) => {
@@ -202,11 +200,11 @@
         bottom.reverse();
         surface.outline.setAttribute("d", `M${top.join(" L")} L${bottom.join(" L")} Z`);
 
-        let left = sample(0, slot);
         surface.slices.forEach(({ slice }, j) => {
-          const right = sample((j + 1) * stripWidth, slot);
-          slice.style.transform = projectStrip(left, right, stripWidth);
-          left = right;
+          const bound = stripBounds[j];
+          const left = sample(bound.start, slot);
+          const right = sample(bound.end, slot);
+          slice.style.transform = projectStrip(left, right, bound.width);
         });
       }
 
@@ -335,17 +333,36 @@
     if (!stageWidth || !stageHeight) return;
 
     const narrow = stageWidth < 640;
-    const width = Math.min(narrow ? stageWidth * 0.82 : stageWidth * 0.40, 640);
-    const height = Math.min(width * 2.15, stageHeight * 0.84);
-    const gap = narrow ? 16 : Math.max(18, Math.min(28, stageWidth * 0.018));
+    const preferredWidth = narrow
+      ? stageWidth * 0.84
+      : Math.max(stageWidth * 0.42, Math.min(stageWidth * 0.56, 480));
+    const width = Math.round(Math.min(preferredWidth, 680));
+    const height = Math.round(Math.min(width * 2.2, stageHeight * 0.86));
+    const gap = Math.round(narrow ? 16 : Math.max(18, Math.min(28, stageWidth * 0.018)));
 
     cardWidth = width;
     arcPitch = width + gap;
     cardHeight = height;
-    cylinderRadius = Math.max(width * 1.35, stageWidth * 0.76);
-    centerX = stageWidth / 2;
-    centerY = stageHeight / 2;
+    cylinderRadius = Math.max(width * 1.35, stageWidth * 0.8);
+    centerX = Math.round(stageWidth / 2);
+    centerY = Math.round(stageHeight / 2);
     dragDistance = Math.min(width * 0.85, stageWidth * 0.56);
+
+    // Exact integer-pixel strip bounds eliminate floating-point seams & flicker.
+    stripBounds = Array.from({ length: sliceCount }, (_, strip) => {
+      const start = Math.round((strip * width) / sliceCount);
+      const end = Math.round(((strip + 1) * width) / sliceCount);
+      return { start, end, width: end - start };
+    });
+
+    surfaces.forEach(({ slices }) => {
+      slices.forEach(({ slice, face }, strip) => {
+        const { start, width: sw } = stripBounds[strip];
+        const pad = strip < sliceCount - 1 ? 0.5 : 0;
+        slice.style.width = `${sw + pad}px`;
+        face.style.left = `${-start}px`;
+      });
+    });
 
     // Find the angle whose projected edge just exits the viewport (+64px buffer).
     maxVisibleTheta = maxTheta;
@@ -364,11 +381,10 @@
       { length: cornerSteps + 1 },
       (_, step) => (cornerRadius * step) / cornerSteps,
     );
-    const stripWidth = width / sliceCount;
+    const curveSamples = Array.from({ length: 23 }, (_, j) => ((j + 1) * width) / 24);
     samplePositions = [
       ...cornerOffsets,
-      ...Array.from({ length: sliceCount - 1 }, (_, j) => (j + 1) * stripWidth)
-        .filter((across) => across > cornerRadius && across < width - cornerRadius),
+      ...curveSamples.filter((across) => across > cornerRadius && across < width - cornerRadius),
       ...cornerOffsets.map((across) => width - across).reverse(),
     ];
     cornerInsets = samplePositions.map((across) => {

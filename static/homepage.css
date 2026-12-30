@@ -122,7 +122,7 @@ body.lp-body:has(.arc-carousel) {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  padding: clamp(1.35rem, 2.5vw, 2.65rem);
+  padding: clamp(1.15rem, 2vw, 2.1rem);
   overflow-wrap: anywhere;
   scrollbar-color: var(--lp-border) transparent;
 }
@@ -132,19 +132,19 @@ body.lp-body:has(.arc-carousel) {
 }
 
 .lp-content .arc-card-copy h1 {
-  margin: 0 0 0.55em;
+  margin: 0 0 0.4em;
   padding: 0;
   border: 0;
   font-family: var(--font-mono);
   font-size: clamp(1.5725rem, 2.38vw, 2.89rem);
   font-weight: 400;
   letter-spacing: -0.025em;
-  line-height: 1.18;
+  line-height: 1.15;
   color: var(--lp-text);
 }
 
 .lp-content .arc-card-copy :is(h2, h3) {
-  margin: 1.2em 0 0.45em;
+  margin: 0.85em 0 0.35em;
   padding: 0;
   border: 0;
   font-family: var(--font-mono);
@@ -152,7 +152,7 @@ body.lp-body:has(.arc-carousel) {
   font-weight: 400;
   font-style: italic;
   letter-spacing: -0.01em;
-  line-height: 1.24;
+  line-height: 1.22;
   color: var(--lp-text);
 }
 
@@ -166,21 +166,21 @@ body.lp-body:has(.arc-carousel) {
 
 .lp-content .arc-card-copy :is(p, li) {
   font-size: clamp(1.0625rem, 1.5725vw, 1.683rem);
-  line-height: 1.48;
+  line-height: 1.38;
   color: var(--lp-text);
 }
 
 .lp-content .arc-card-copy p {
-  margin-bottom: 1.05em;
+  margin-bottom: 0.72em;
 }
 
 .lp-content .arc-card-copy ul {
-  margin: 0.75em 0 1.2em;
+  margin: 0.42em 0 0.78em;
   padding-left: 1.25rem;
 }
 
 .lp-content .arc-card-copy li {
-  margin-bottom: 0.55em;
+  margin-bottom: 0.3em;
 }
 
 .lp-content .arc-card-copy li::marker {
@@ -216,16 +216,16 @@ body.lp-body:has(.arc-carousel) {
 .arc-card-socials {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.35rem;
   margin-top: auto;
-  padding-top: 1.75rem;
+  padding-top: 1rem;
 }
 
 .lp-content .arc-card-copy .arc-social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--lp-text-muted);
+  color: var(--ink-primary, #d4d4d6);
   text-decoration: none;
   line-height: 1;
   transition: color 300ms var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1));
@@ -239,8 +239,8 @@ body.lp-body:has(.arc-carousel) {
 
 .lp-content .arc-card-copy .arc-social-link svg {
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
 }
 
 .arc-carousel.is-ready .arc-wave-stage {
@@ -324,8 +324,6 @@ body.lp-body:has(.arc-carousel) {
   scrollbar-width: thin;
   overscroll-behavior-y: contain;
   transform-origin: 0 0;
-  contain: layout style;
-  backface-visibility: hidden;
 }
 
 .arc-carousel.is-ready .arc-card > .arc-card-copy {
@@ -345,21 +343,20 @@ body.lp-body:has(.arc-carousel) {
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(var(--arc-width) * var(--slice-width) + 0.6px);
   height: var(--arc-height);
   overflow: hidden;
   pointer-events: none;
   transform-origin: 0 0;
-  contain: layout style;
-  backface-visibility: hidden;
-}
-
-.arc-card-slice:last-child {
-  width: calc(var(--arc-width) * var(--slice-width));
+  will-change: transform;
 }
 
 .arc-carousel.is-ready .arc-card-slice .arc-card-copy {
-  left: calc(var(--arc-width) * var(--slice-offset));
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.arc-carousel.is-ready .arc-card-slice .arc-card-copy::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
