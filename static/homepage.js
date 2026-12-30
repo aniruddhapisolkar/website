@@ -10,13 +10,13 @@
   const copies = cards.map((card) => card.querySelector(".arc-card-copy"));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const count = cards.length;
-  const sliceCount = 20;
-  const faceScale = 0.82;
-  const fullBend = 1.2; // Total sweep in radians for a card one slot off center.
+  const sliceCount = 36;
+  const cylinderDepth = 0.58; // R / D0: concave drum wrap strength.
+  const maxTheta = 1.42; // Keep cards well clear of the camera plane.
   const dragFollowTau = 14;
-  const wheelFollowTau = 62;
-  const coastTau = 320;
-  const settleTau = 160;
+  const wheelFollowTau = 55;
+  const coastTau = 380;
+  const settleTau = 210;
   const wheelIdleMs = 85;
   const wheelTailMs = 45;
   const nudgeThreshold = 0.2;
@@ -36,8 +36,12 @@
     slicesWrap.setAttribute("aria-hidden", "true");
     const slices = [];
 
-    // All strips show a different window of the same full-width Markdown.
-    // The original remains available for links, focus and screen readers.
+    // All strips show a different window of the same full-width Markdown
+    // projected onto one shared concave cylinder. The original remains an
+    // invisible hit/focus/accessibility layer aligned over the centered card.
+    const liveLinks = [...copy.querySelectorAll("a")];
+    const sliceLinkGroups = liveLinks.map(() => []);
+
     for (let strip = 0; strip < sliceCount; strip++) {
       const slice = document.createElement("div");
       slice.className = "arc-card-slice";
@@ -46,6 +50,9 @@
       face.inert = true;
       face.removeAttribute("id");
       face.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+      face.querySelectorAll("a").forEach((node, linkIdx) => {
+        if (sliceLinkGroups[linkIdx]) sliceLinkGroups[linkIdx].push(node);
+      });
       face.style.setProperty("--slice-offset", String(-strip / sliceCount));
       slice.append(face);
       slicesWrap.append(slice);
@@ -59,13 +66,23 @@
       slices.forEach(({ face }) => { face.scrollTop = scrollTop; });
     }, { passive: true });
 
+    // Mirror hover and keyboard focus states from the transparent live layer
+    // onto the curved visual slices so links feel natively interactive.
+    liveLinks.forEach((link, linkIdx) => {
+      const mirrors = sliceLinkGroups[linkIdx];
+      const toggle = (cls, on) => mirrors.forEach((el) => el.classList.toggle(cls, on));
+      link.addEventListener("pointerenter", () => toggle("is-hovered", true));
+      link.addEventListener("pointerleave", () => toggle("is-hovered", false));
+      link.addEventListener("focus", () => toggle("is-focused", true));
+      link.addEventListener("blur", () => toggle("is-focused", false));
+    });
+
     return {
       outline,
       slicesWrap,
       slices,
       visible: true,
       lastSlot: NaN,
-      lastBend: NaN,
       lastLayoutVersion: -1,
     };
   });
@@ -81,11 +98,13 @@
   let layoutVersion = 0;
 
   let cardWidth = 0;
-  let pitch = 0;
+  let arcPitch = 0;
   let cardHeight = 0;
+  let cylinderRadius = 0;
   let centerX = 0;
   let centerY = 0;
   let dragDistance = 0;
+  let maxVisibleTheta = maxTheta;
   let samplePositions = [];
   let cornerInsets = [];
 
@@ -96,7 +115,6 @@
   let lastWheelTime = 0;
 
   const wrap = (index) => ((index % count) + count) % count;
-  const ease = (value) => value * value * (3 - 2 * value);
 
   function stepSpring(pos, vel, targetPos, tau, dt) {
     const offset = pos - targetPos;
@@ -121,35 +139,31 @@
     });
   }
 
-  // Project a strip's plane into the stage. Its left and right edges share
-  // the exact same projected coordinates as the adjoining strips.
+  // Project a strip onto the stage. Adjoining strips share exact edge coordinates.
   function projectStrip(left, right, width) {
     const dx = (right.x - left.x) / width;
     const dw = (right.w - left.w) / width;
     return `matrix3d(${dx + centerX * dw}, ${centerY * dw}, 0, ${dw}, 0, 1, 0, 0, 0, 0, 1, 0, ${left.x + centerX * left.w}, ${centerY * left.w - cardHeight / 2}, 0, ${left.w})`;
   }
 
-  function sample(across, curvature, slot) {
-    const u = across / cardWidth - 0.5;
-    const half = curvature / 2;
-    const offset = half ? Math.sin(u * curvature) / (2 * Math.sin(half)) : u;
-    const x = slot * pitch + offset * cardWidth * faceScale;
-    // Project the row onto one shallow drum profile.
-    const edge = Math.min(1.25, Math.abs(x / centerX));
-    const depth = (curvature / fullBend) * 0.135 * edge * edge;
-    const w = 1 / (faceScale * (1 + depth));
-    return { x: x * w, w };
+  // True 3D perspective projection onto a single shared concave cylinder.
+  function sample(across, slot) {
+    const arcPos = slot * arcPitch + (across - cardWidth / 2);
+    const theta = Math.max(-maxTheta, Math.min(maxTheta, arcPos / cylinderRadius));
+    const x = cylinderRadius * Math.sin(theta);
+    const w = 1 - cylinderDepth * (1 - Math.cos(theta));
+    return { x, w };
   }
 
   function render() {
-    if (!cardWidth || !cardHeight) return;
+    if (!cardWidth || !cardHeight || !cylinderRadius) return;
     const stripWidth = cardWidth / sliceCount;
-    const visibleLimit = (centerX + (cardWidth * faceScale) / 2 + 8) / pitch;
+    const halfCardTheta = cardWidth / (2 * cylinderRadius);
 
     cards.forEach((card, i) => {
       const slot = wrap(i - position + count / 2) - count / 2;
-      const distance = Math.abs(slot);
-      const visible = distance < visibleLimit;
+      const slotTheta = (slot * arcPitch) / cylinderRadius;
+      const visible = Math.abs(slotTheta) - halfCardTheta < maxVisibleTheta;
       const surface = surfaces[i];
 
       if (!visible) {
@@ -165,23 +179,21 @@
         surface.visible = true;
       }
 
-      const emphasis = 1 - ease(Math.min(1, distance / 0.85));
-      const ink = 0.25 + 0.75 * emphasis;
-      const bend = fullBend * ease(Math.min(1, distance));
-      const live = 1 - ease(Math.min(1, Math.max(0, (bend - 0.004) / 0.024)));
+      const distance = Math.abs(slot);
+      const angleNorm = Math.min(1, Math.abs(slotTheta) / 1.25);
+      const ink = 0.28 + 0.72 * Math.cos(angleNorm * Math.PI * 0.5) ** 1.15;
 
       card.style.zIndex = String(Math.max(0, Math.round(100 - distance * 10)));
 
       const geomChanged =
         surface.lastLayoutVersion !== layoutVersion ||
-        Math.abs(slot - surface.lastSlot) > 1e-5 ||
-        Math.abs(bend - surface.lastBend) > 1e-5;
+        Math.abs(slot - surface.lastSlot) > 1e-5;
 
       if (geomChanged) {
         const top = [];
         const bottom = [];
         for (let k = 0; k < samplePositions.length; k++) {
-          const { x, w } = sample(samplePositions[k], bend, slot);
+          const { x, w } = sample(samplePositions[k], slot);
           const px = (centerX + x / w).toFixed(2);
           const halfY = (cardHeight / 2 - cornerInsets[k]) / w;
           top.push(`${px},${(centerY - halfY).toFixed(2)}`);
@@ -189,42 +201,30 @@
         }
         bottom.reverse();
         surface.outline.setAttribute("d", `M${top.join(" L")} L${bottom.join(" L")} Z`);
+
+        let left = sample(0, slot);
+        surface.slices.forEach(({ slice }, j) => {
+          const right = sample((j + 1) * stripWidth, slot);
+          slice.style.transform = projectStrip(left, right, stripWidth);
+          left = right;
+        });
       }
+
+      surface.slicesWrap.style.visibility = "visible";
+      surface.slicesWrap.style.opacity = ink.toFixed(4);
 
       const copy = copies[i];
-      if (live > 0) {
-        copy.style.visibility = "visible";
-        copy.style.opacity = (live * ink).toFixed(4);
-        copy.style.pointerEvents = live > 0.98 && i === selected ? "auto" : "none";
-        if (geomChanged) {
-          const tx = centerX + slot * pitch - (cardWidth * faceScale) / 2;
-          const ty = centerY - (cardHeight * faceScale) / 2;
-          copy.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${faceScale})`;
-        }
-      } else {
-        copy.style.visibility = "hidden";
-        copy.style.opacity = "0";
-        copy.style.pointerEvents = "none";
-      }
-
-      if (live < 1) {
-        surface.slicesWrap.style.visibility = "visible";
-        surface.slicesWrap.style.opacity = ((1 - live) * ink).toFixed(4);
-        if (geomChanged) {
-          let left = sample(0, bend, slot);
-          surface.slices.forEach(({ slice }, j) => {
-            const right = sample((j + 1) * stripWidth, bend, slot);
-            slice.style.transform = projectStrip(left, right, stripWidth);
-            left = right;
-          });
-        }
-      } else {
-        surface.slicesWrap.style.visibility = "hidden";
-        surface.slicesWrap.style.opacity = "0";
+      const interactive = i === selected && distance < 0.12;
+      copy.style.visibility = interactive ? "visible" : "hidden";
+      copy.style.opacity = "0";
+      copy.style.pointerEvents = interactive ? "auto" : "none";
+      if (interactive && geomChanged) {
+        const tx = centerX + slot * arcPitch - cardWidth / 2;
+        const ty = centerY - cardHeight / 2;
+        copy.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
       }
 
       surface.lastSlot = slot;
-      surface.lastBend = bend;
       surface.lastLayoutVersion = layoutVersion;
     });
   }
@@ -235,7 +235,7 @@
     const dist = Math.abs(target - position);
     const absSpeed = Math.abs(speed);
     activeSettleTau = absSpeed > 0.0006 && dist > 0.05
-      ? Math.max(140, Math.min(200, dist / absSpeed))
+      ? Math.max(160, Math.min(260, dist / absSpeed))
       : settleTau;
     mode = "settle";
   }
@@ -255,7 +255,7 @@
       mode = "coast";
       return;
     }
-    goTo(pickNudgeTarget(wheelStartPos, totalMove, velocity, 210), velocity);
+    goTo(pickNudgeTarget(wheelStartPos, totalMove, velocity, 220), velocity);
   }
 
   function animate(now) {
@@ -291,7 +291,7 @@
       position += velocity * coastTau * (1 - decay);
       velocity *= decay;
       if (Math.abs(velocity) <= 0.0017) {
-        const candidate = Math.round(position + velocity * 240);
+        const candidate = Math.round(position + velocity * 260);
         const ahead = (candidate - position) * velocity >= -0.02 * Math.abs(velocity);
         if (ahead || Math.abs(velocity) <= 0.0006) {
           enterSettle(candidate, velocity);
@@ -335,17 +335,31 @@
     if (!stageWidth || !stageHeight) return;
 
     const narrow = stageWidth < 640;
-    const width = Math.min(narrow ? stageWidth * 1.08 : stageWidth * 0.48, 860);
-    const height = Math.min(width * 1.72, stageHeight * 0.97);
-    cardWidth = width;
-    pitch = width * faceScale + Math.max(9, Math.min(22, stageWidth * 0.015));
-    cardHeight = height;
-    centerX = stageWidth / 2;
-    centerY = Math.max((height * faceScale) / 2 + 16, stageHeight * 0.5);
-    dragDistance = Math.min(width * 0.58, stageWidth * 0.62);
+    const width = Math.min(narrow ? stageWidth * 0.82 : stageWidth * 0.40, 640);
+    const height = Math.min(width * 2.15, stageHeight * 0.84);
+    const gap = narrow ? 16 : Math.max(18, Math.min(28, stageWidth * 0.018));
 
-    const cornerRadius = Math.min(4 / faceScale, width / 2, height / 2);
-    const cornerSteps = 6;
+    cardWidth = width;
+    arcPitch = width + gap;
+    cardHeight = height;
+    cylinderRadius = Math.max(width * 1.35, stageWidth * 0.76);
+    centerX = stageWidth / 2;
+    centerY = stageHeight / 2;
+    dragDistance = Math.min(width * 0.85, stageWidth * 0.56);
+
+    // Find the angle whose projected edge just exits the viewport (+64px buffer).
+    maxVisibleTheta = maxTheta;
+    for (let step = 1; step <= 140; step++) {
+      const th = (step / 140) * maxTheta;
+      const w = 1 - cylinderDepth * (1 - Math.cos(th));
+      if ((cylinderRadius * Math.sin(th)) / w > centerX + 64) {
+        maxVisibleTheta = th;
+        break;
+      }
+    }
+
+    const cornerRadius = Math.min(6, width / 2, height / 2);
+    const cornerSteps = 8;
     const cornerOffsets = Array.from(
       { length: cornerSteps + 1 },
       (_, step) => (cornerRadius * step) / cornerSteps,
@@ -446,7 +460,7 @@
       return;
     }
 
-    goTo(pickNudgeTarget(released.startPos, position - released.startPos, speed, 220), speed);
+    goTo(pickNudgeTarget(released.startPos, position - released.startPos, speed, 240), speed);
   }
 
   window.addEventListener("pointerup", endDrag);
