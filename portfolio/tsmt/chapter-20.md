@@ -3,7 +3,7 @@ title: "Chapter 20 — Prove an Answer Is Best"
 description: "Chapter 20 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part III](/homepage/portfolio/tsmt/part-iii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part III](/website/portfolio/tsmt/part-iii/)
 
 ## Start here
 
@@ -58,6 +58,6 @@ This is an **exchange argument**: improve any unbalanced candidate by a small tr
 
 ---
 
-Previous: [Chapter 19 — Recognize the Same Structure in Disguise](/homepage/portfolio/tsmt/chapter-19/)
+Previous: [Chapter 19 — Recognize the Same Structure in Disguise](/website/portfolio/tsmt/chapter-19/)
 
-Next: [Chapter 21 — Reason With Probability](/homepage/portfolio/tsmt/chapter-21/)
+Next: [Chapter 21 — Reason With Probability](/website/portfolio/tsmt/chapter-21/)

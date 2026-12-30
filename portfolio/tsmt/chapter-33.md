@@ -3,7 +3,7 @@ title: "Chapter 33 — Run an Experiment That Can Surprise You"
 description: "Chapter 33 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part V](/homepage/portfolio/tsmt/part-v/)
+[Guide contents](/website/portfolio/tsmt/) · [Part V](/website/portfolio/tsmt/part-v/)
 
 ## Start here
 
@@ -52,6 +52,6 @@ The loss is pinpointed exactly: in the maximum proof, cut $k$ met earlier cuts a
 
 ---
 
-Previous: [Chapter 32 — Find Counterexamples and Test the Boundaries](/homepage/portfolio/tsmt/chapter-32/)
+Previous: [Chapter 32 — Find Counterexamples and Test the Boundaries](/website/portfolio/tsmt/chapter-32/)
 
-Next: [Chapter 34 — Invent a Problem Worth Solving](/homepage/portfolio/tsmt/chapter-34/)
+Next: [Chapter 34 — Invent a Problem Worth Solving](/website/portfolio/tsmt/chapter-34/)

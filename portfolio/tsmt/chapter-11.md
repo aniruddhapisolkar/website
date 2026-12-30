@@ -3,7 +3,7 @@ title: "Chapter 11 — Look at the Smallest or Largest Case"
 description: "Chapter 11 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part II](/homepage/portfolio/tsmt/part-ii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part II](/website/portfolio/tsmt/part-ii/)
 
 ## Start here
 
@@ -48,6 +48,6 @@ Notice the shape shared by both solutions. Choose an extreme — largest count, 
 
 ---
 
-Previous: [Chapter 10 — Prove a Pattern by Induction](/homepage/portfolio/tsmt/chapter-10/)
+Previous: [Chapter 10 — Prove a Pattern by Induction](/website/portfolio/tsmt/chapter-10/)
 
-Next: [Chapter 12 — Count the Same Objects Two Ways](/homepage/portfolio/tsmt/chapter-12/)
+Next: [Chapter 12 — Count the Same Objects Two Ways](/website/portfolio/tsmt/chapter-12/)

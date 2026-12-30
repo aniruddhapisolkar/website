@@ -3,7 +3,7 @@ title: "Chapter 05 — Abstract the Rule"
 description: "Chapter 5 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part I](/homepage/portfolio/tsmt/part-i/)
+[Guide contents](/website/portfolio/tsmt/) · [Part I](/website/portfolio/tsmt/part-i/)
 
 ## Start here
 
@@ -54,6 +54,6 @@ Notice what carried over from the worked example: not the number 10, but the met
 
 ---
 
-Previous: [Chapter 04 — Write a Proof Someone Can Check](/homepage/portfolio/tsmt/chapter-04/)
+Previous: [Chapter 04 — Write a Proof Someone Can Check](/website/portfolio/tsmt/chapter-04/)
 
-Next: [Chapter 06 — Rebuild a Result From Scratch](/homepage/portfolio/tsmt/chapter-06/)
+Next: [Chapter 06 — Rebuild a Result From Scratch](/website/portfolio/tsmt/chapter-06/)

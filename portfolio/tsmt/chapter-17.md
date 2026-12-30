@@ -3,7 +3,7 @@ title: "Chapter 17 — Work Backwards From the Goal"
 description: "Chapter 17 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part II](/homepage/portfolio/tsmt/part-ii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part II](/website/portfolio/tsmt/part-ii/)
 
 ## Start here
 
@@ -56,6 +56,6 @@ Notice how both solutions were found backwards — "what square would guarantee 
 
 ---
 
-Previous: [Chapter 16 — Build an Object or an Algorithm](/homepage/portfolio/tsmt/chapter-16/)
+Previous: [Chapter 16 — Build an Object or an Algorithm](/website/portfolio/tsmt/chapter-16/)
 
-Next: [Part II checkpoint](/homepage/portfolio/tsmt/part-ii/#part-ii-checkpoint)
+Next: [Part II checkpoint](/website/portfolio/tsmt/part-ii/#part-ii-checkpoint)

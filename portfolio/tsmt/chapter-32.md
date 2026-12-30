@@ -3,7 +3,7 @@ title: "Chapter 32 — Find Counterexamples and Test the Boundaries"
 description: "Chapter 32 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part V](/homepage/portfolio/tsmt/part-v/)
+[Guide contents](/website/portfolio/tsmt/) · [Part V](/website/portfolio/tsmt/part-v/)
 
 ## Start here
 
@@ -50,6 +50,6 @@ So whenever the coprime assumption is dropped, a counterexample can be manufactu
 
 ---
 
-Previous: [Chapter 31 — Turn a Pattern Into a Conjecture](/homepage/portfolio/tsmt/chapter-31/)
+Previous: [Chapter 31 — Turn a Pattern Into a Conjecture](/website/portfolio/tsmt/chapter-31/)
 
-Next: [Chapter 33 — Run an Experiment That Can Surprise You](/homepage/portfolio/tsmt/chapter-33/)
+Next: [Chapter 33 — Run an Experiment That Can Surprise You](/website/portfolio/tsmt/chapter-33/)

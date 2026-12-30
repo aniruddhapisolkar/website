@@ -3,7 +3,7 @@ title: "Chapter 18 — Generalize Without Breaking the Argument"
 description: "Chapter 18 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part III](/homepage/portfolio/tsmt/part-iii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part III](/website/portfolio/tsmt/part-iii/)
 
 ## Start here
 
@@ -50,6 +50,6 @@ Now suppose each pair is *scheduled* to play twice, but some games are canceled.
 
 ---
 
-Previous: [Chapter 17 — Work Backwards From the Goal](/homepage/portfolio/tsmt/chapter-17/)
+Previous: [Chapter 17 — Work Backwards From the Goal](/website/portfolio/tsmt/chapter-17/)
 
-Next: [Chapter 19 — Recognize the Same Structure in Disguise](/homepage/portfolio/tsmt/chapter-19/)
+Next: [Chapter 19 — Recognize the Same Structure in Disguise](/website/portfolio/tsmt/chapter-19/)

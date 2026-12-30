@@ -3,7 +3,7 @@ title: "Chapter 26 — Estimate Before You Calculate"
 description: "Chapter 26 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part IV](/homepage/portfolio/tsmt/part-iv/)
+[Guide contents](/website/portfolio/tsmt/) · [Part IV](/website/portfolio/tsmt/part-iv/)
 
 ## Start here
 
@@ -48,6 +48,6 @@ Now compare the ingredients. Per-student use varies by a factor of $0.8/0.4 = 2$
 
 ---
 
-Previous: [Chapter 25 — Build a Model and Test It](/homepage/portfolio/tsmt/chapter-25/)
+Previous: [Chapter 25 — Build a Model and Test It](/website/portfolio/tsmt/chapter-25/)
 
-Next: [Chapter 27 — Check Units and Scaling](/homepage/portfolio/tsmt/chapter-27/)
+Next: [Chapter 27 — Check Units and Scaling](/website/portfolio/tsmt/chapter-27/)

@@ -3,7 +3,7 @@ title: "Chapter 10 — Prove a Pattern by Induction"
 description: "Chapter 10 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part II](/homepage/portfolio/tsmt/part-ii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part II](/website/portfolio/tsmt/part-ii/)
 
 ## Start here
 
@@ -56,6 +56,6 @@ Notice what strong induction bought us. Ordinary induction would have assumed on
 
 ---
 
-Previous: [Chapter 09 — Use Symmetry Without Losing Cases](/homepage/portfolio/tsmt/chapter-09/)
+Previous: [Chapter 09 — Use Symmetry Without Losing Cases](/website/portfolio/tsmt/chapter-09/)
 
-Next: [Chapter 11 — Look at the Smallest or Largest Case](/homepage/portfolio/tsmt/chapter-11/)
+Next: [Chapter 11 — Look at the Smallest or Largest Case](/website/portfolio/tsmt/chapter-11/)

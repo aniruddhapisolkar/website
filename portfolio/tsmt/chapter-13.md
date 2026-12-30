@@ -3,7 +3,7 @@ title: "Chapter 13 — Use the Pigeonhole Principle"
 description: "Chapter 13 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part II](/homepage/portfolio/tsmt/part-ii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part II](/website/portfolio/tsmt/part-ii/)
 
 ## Start here
 
@@ -50,6 +50,6 @@ Notice the pattern across this chapter. In each problem, the moment the boxes we
 
 ---
 
-Previous: [Chapter 12 — Count the Same Objects Two Ways](/homepage/portfolio/tsmt/chapter-12/)
+Previous: [Chapter 12 — Count the Same Objects Two Ways](/website/portfolio/tsmt/chapter-12/)
 
-Next: [Chapter 14 — Split Problems and Choose a Standard Form](/homepage/portfolio/tsmt/chapter-14/)
+Next: [Chapter 14 — Split Problems and Choose a Standard Form](/website/portfolio/tsmt/chapter-14/)

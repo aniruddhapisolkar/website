@@ -3,7 +3,7 @@ title: "Chapter 27 — Check Units and Scaling"
 description: "Chapter 27 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part IV](/homepage/portfolio/tsmt/part-iv/)
+[Guide contents](/website/portfolio/tsmt/) · [Part IV](/website/portfolio/tsmt/part-iv/)
 
 ## Start here
 
@@ -50,6 +50,6 @@ Units alone cannot fix $C$, because a pure number is invisible to dimensional an
 
 ---
 
-Previous: [Chapter 26 — Estimate Before You Calculate](/homepage/portfolio/tsmt/chapter-26/)
+Previous: [Chapter 26 — Estimate Before You Calculate](/website/portfolio/tsmt/chapter-26/)
 
-Next: [Chapter 28 — Compute, Simulate, and Check](/homepage/portfolio/tsmt/chapter-28/)
+Next: [Chapter 28 — Compute, Simulate, and Check](/website/portfolio/tsmt/chapter-28/)

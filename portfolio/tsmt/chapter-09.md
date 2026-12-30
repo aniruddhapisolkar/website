@@ -3,7 +3,7 @@ title: "Chapter 09 — Use Symmetry Without Losing Cases"
 description: "Chapter 9 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part II](/homepage/portfolio/tsmt/part-ii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part II](/website/portfolio/tsmt/part-ii/)
 
 ## Start here
 
@@ -50,6 +50,6 @@ If instead the person has at least three strangers, the argument mirrors itself:
 
 ---
 
-Previous: [Chapter 08 — Track What Stays the Same or Moves One Way](/homepage/portfolio/tsmt/chapter-08/)
+Previous: [Chapter 08 — Track What Stays the Same or Moves One Way](/website/portfolio/tsmt/chapter-08/)
 
-Next: [Chapter 10 — Prove a Pattern by Induction](/homepage/portfolio/tsmt/chapter-10/)
+Next: [Chapter 10 — Prove a Pattern by Induction](/website/portfolio/tsmt/chapter-10/)

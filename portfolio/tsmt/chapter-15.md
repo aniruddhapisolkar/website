@@ -3,7 +3,7 @@ title: "Chapter 15 — Change the Representation"
 description: "Chapter 15 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part II](/homepage/portfolio/tsmt/part-ii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part II](/website/portfolio/tsmt/part-ii/)
 
 ## Start here
 
@@ -56,6 +56,6 @@ The candidate $-1$ is exactly the kind of false solution squaring can add. The r
 
 ---
 
-Previous: [Chapter 14 — Split Problems and Choose a Standard Form](/homepage/portfolio/tsmt/chapter-14/)
+Previous: [Chapter 14 — Split Problems and Choose a Standard Form](/website/portfolio/tsmt/chapter-14/)
 
-Next: [Chapter 16 — Build an Object or an Algorithm](/homepage/portfolio/tsmt/chapter-16/)
+Next: [Chapter 16 — Build an Object or an Algorithm](/website/portfolio/tsmt/chapter-16/)

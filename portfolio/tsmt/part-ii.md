@@ -3,7 +3,7 @@ title: "Part II — Problem-Solving Principles"
 description: "Overview and checkpoint for Part II."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/)
+[Guide contents](/website/portfolio/tsmt/)
 
 In Part I, you learned how to argue once you know what you are arguing about. You can define terms, follow logic, write a proof another person can check, abstract a problem down to its shape, and rebuild a result from scratch.
 
@@ -24,17 +24,17 @@ Read the chapters in order the first time through. Later, when you are facing a 
 
 ## Chapters in this part
 
-- [Chapter 07 — Read the Shape of a Problem](/homepage/portfolio/tsmt/chapter-07/)
-- [Chapter 08 — Track What Stays the Same or Moves One Way](/homepage/portfolio/tsmt/chapter-08/)
-- [Chapter 09 — Use Symmetry Without Losing Cases](/homepage/portfolio/tsmt/chapter-09/)
-- [Chapter 10 — Prove a Pattern by Induction](/homepage/portfolio/tsmt/chapter-10/)
-- [Chapter 11 — Look at the Smallest or Largest Case](/homepage/portfolio/tsmt/chapter-11/)
-- [Chapter 12 — Count the Same Objects Two Ways](/homepage/portfolio/tsmt/chapter-12/)
-- [Chapter 13 — Use the Pigeonhole Principle](/homepage/portfolio/tsmt/chapter-13/)
-- [Chapter 14 — Split Problems and Choose a Standard Form](/homepage/portfolio/tsmt/chapter-14/)
-- [Chapter 15 — Change the Representation](/homepage/portfolio/tsmt/chapter-15/)
-- [Chapter 16 — Build an Object or an Algorithm](/homepage/portfolio/tsmt/chapter-16/)
-- [Chapter 17 — Work Backwards From the Goal](/homepage/portfolio/tsmt/chapter-17/)
+- [Chapter 07 — Read the Shape of a Problem](/website/portfolio/tsmt/chapter-07/)
+- [Chapter 08 — Track What Stays the Same or Moves One Way](/website/portfolio/tsmt/chapter-08/)
+- [Chapter 09 — Use Symmetry Without Losing Cases](/website/portfolio/tsmt/chapter-09/)
+- [Chapter 10 — Prove a Pattern by Induction](/website/portfolio/tsmt/chapter-10/)
+- [Chapter 11 — Look at the Smallest or Largest Case](/website/portfolio/tsmt/chapter-11/)
+- [Chapter 12 — Count the Same Objects Two Ways](/website/portfolio/tsmt/chapter-12/)
+- [Chapter 13 — Use the Pigeonhole Principle](/website/portfolio/tsmt/chapter-13/)
+- [Chapter 14 — Split Problems and Choose a Standard Form](/website/portfolio/tsmt/chapter-14/)
+- [Chapter 15 — Change the Representation](/website/portfolio/tsmt/chapter-15/)
+- [Chapter 16 — Build an Object or an Algorithm](/website/portfolio/tsmt/chapter-16/)
+- [Chapter 17 — Work Backwards From the Goal](/website/portfolio/tsmt/chapter-17/)
 
 ## Part II checkpoint
 
@@ -54,4 +54,4 @@ Start with $n$ tails. A move flips two **adjacent** coins. Which final patterns 
 
 For the rest, pair off the wanted heads, and flip each adjacent pair between paired positions. Think about walking from one wanted head to its partner along the row, flipping pairs as you go, and ask what pattern you are left with. Proving "these patterns, and only these, are reachable" needs both directions: an invariant that rules patterns out, and a construction that builds the rest.
 
-Next: [Part III — Advanced Mathematical Thinking](/homepage/portfolio/tsmt/part-iii/)
+Next: [Part III — Advanced Mathematical Thinking](/website/portfolio/tsmt/part-iii/)

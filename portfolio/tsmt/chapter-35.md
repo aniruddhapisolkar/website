@@ -3,7 +3,7 @@ title: "Chapter 35 — Decide What to Work On Next"
 description: "Chapter 35 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part V](/homepage/portfolio/tsmt/part-v/)
+[Guide contents](/website/portfolio/tsmt/) · [Part V](/website/portfolio/tsmt/part-v/)
 
 ## Start here
 
@@ -60,6 +60,6 @@ That completes the guide. You began by spotting structure in boxes and shelves; 
 
 ---
 
-Previous: [Chapter 34 — Invent a Problem Worth Solving](/homepage/portfolio/tsmt/chapter-34/)
+Previous: [Chapter 34 — Invent a Problem Worth Solving](/website/portfolio/tsmt/chapter-34/)
 
-Next: [Part V checkpoint](/homepage/portfolio/tsmt/part-v/#part-v-checkpoint)
+Next: [Part V checkpoint](/website/portfolio/tsmt/part-v/#part-v-checkpoint)

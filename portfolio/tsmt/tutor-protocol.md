@@ -3,7 +3,7 @@ title: "The AI Tutor Protocol"
 description: "Practice prompts, hints, and mastery criteria."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/)
+[Guide contents](/website/portfolio/tsmt/)
 
 
 A tutor can generate problems, give a small hint, or check a proof. Use it to help you make the next move yourself. Keep a record of which problems you can solve from a blank page.
@@ -59,10 +59,10 @@ Score each solution separately on setup, method choice, justification, and check
 
 | What went wrong | What to practice next |
 |---|---|
-| You could not restate the goal | Rewrite the claim with its domain and conditions. See Chapters [2](/homepage/portfolio/tsmt/chapter-02/), [3](/homepage/portfolio/tsmt/chapter-03/), and 7. |
-| You tried several methods at random | Name the missing step, then use the Principle Map. See Chapter [24](/homepage/portfolio/tsmt/chapter-24/). |
-| A step used an assumption you did not have | Find the first gap and try a case that breaks the step. See Chapters [4](/homepage/portfolio/tsmt/chapter-04/) and 32. |
-| The math was right but the conclusion did not fit the situation | Check units, measurements, and model assumptions. See Chapters [25](/homepage/portfolio/tsmt/chapter-25/), [27](/homepage/portfolio/tsmt/chapter-27/), and 29. |
+| You could not restate the goal | Rewrite the claim with its domain and conditions. See Chapters [2](/website/portfolio/tsmt/chapter-02/), [3](/website/portfolio/tsmt/chapter-03/), and 7. |
+| You tried several methods at random | Name the missing step, then use the Principle Map. See Chapter [24](/website/portfolio/tsmt/chapter-24/). |
+| A step used an assumption you did not have | Find the first gap and try a case that breaks the step. See Chapters [4](/website/portfolio/tsmt/chapter-04/) and 32. |
+| The math was right but the conclusion did not fit the situation | Check units, measurements, and model assumptions. See Chapters [25](/website/portfolio/tsmt/chapter-25/), [27](/website/portfolio/tsmt/chapter-27/), and 29. |
 | You solved it only after a strong hint | Redo it later from a blank page, then try a new setting. |
 
 ## Fade the help

@@ -3,7 +3,7 @@ title: "Chapter 12 — Count the Same Objects Two Ways"
 description: "Chapter 12 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part II](/homepage/portfolio/tsmt/part-ii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part II](/website/portfolio/tsmt/part-ii/)
 
 ## Start here
 
@@ -56,6 +56,6 @@ Notice both solutions began by naming one counted object — directed cards, fri
 
 ---
 
-Previous: [Chapter 11 — Look at the Smallest or Largest Case](/homepage/portfolio/tsmt/chapter-11/)
+Previous: [Chapter 11 — Look at the Smallest or Largest Case](/website/portfolio/tsmt/chapter-11/)
 
-Next: [Chapter 13 — Use the Pigeonhole Principle](/homepage/portfolio/tsmt/chapter-13/)
+Next: [Chapter 13 — Use the Pigeonhole Principle](/website/portfolio/tsmt/chapter-13/)

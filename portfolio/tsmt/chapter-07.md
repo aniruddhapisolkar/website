@@ -3,7 +3,7 @@ title: "Chapter 07 — Read the Shape of a Problem"
 description: "Chapter 7 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part II](/homepage/portfolio/tsmt/part-ii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part II](/website/portfolio/tsmt/part-ii/)
 
 ## Start here
 
@@ -55,6 +55,6 @@ A difference of 3, however, is impossible. Here is why. The sum of two counts an
 
 ---
 
-Previous: [Chapter 06 — Rebuild a Result From Scratch](/homepage/portfolio/tsmt/chapter-06/)
+Previous: [Chapter 06 — Rebuild a Result From Scratch](/website/portfolio/tsmt/chapter-06/)
 
-Next: [Chapter 08 — Track What Stays the Same or Moves One Way](/homepage/portfolio/tsmt/chapter-08/)
+Next: [Chapter 08 — Track What Stays the Same or Moves One Way](/website/portfolio/tsmt/chapter-08/)

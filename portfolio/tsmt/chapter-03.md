@@ -3,7 +3,7 @@ title: "Chapter 03 — Follow the Logic"
 description: "Chapter 3 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part I](/homepage/portfolio/tsmt/part-i/)
+[Guide contents](/website/portfolio/tsmt/) · [Part I](/website/portfolio/tsmt/part-i/)
 
 ## Start here
 
@@ -71,6 +71,6 @@ Notice both solutions pause on what the words claim before arguing. That pause i
 
 ---
 
-Previous: [Chapter 02 — Make Definitions Precise](/homepage/portfolio/tsmt/chapter-02/)
+Previous: [Chapter 02 — Make Definitions Precise](/website/portfolio/tsmt/chapter-02/)
 
-Next: [Chapter 04 — Write a Proof Someone Can Check](/homepage/portfolio/tsmt/chapter-04/)
+Next: [Chapter 04 — Write a Proof Someone Can Check](/website/portfolio/tsmt/chapter-04/)

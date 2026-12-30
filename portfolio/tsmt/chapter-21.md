@@ -3,7 +3,7 @@ title: "Chapter 21 — Reason With Probability"
 description: "Chapter 21 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part III](/homepage/portfolio/tsmt/part-iii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part III](/website/portfolio/tsmt/part-iii/)
 
 ## Start here
 
@@ -60,6 +60,6 @@ Read that logic once more, because it is the whole method: use a random construc
 
 ---
 
-Previous: [Chapter 20 — Prove an Answer Is Best](/homepage/portfolio/tsmt/chapter-20/)
+Previous: [Chapter 20 — Prove an Answer Is Best](/website/portfolio/tsmt/chapter-20/)
 
-Next: [Chapter 22 — Estimate Growth With Bounds](/homepage/portfolio/tsmt/chapter-22/)
+Next: [Chapter 22 — Estimate Growth With Bounds](/website/portfolio/tsmt/chapter-22/)

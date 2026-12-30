@@ -48,7 +48,7 @@ Right now, I'm focusing on building the following.
 - Accelerating human learning
 - Compressing AI model intelligence
 
-Check out the [blog](https://aniruddhapisolkar.github.io/homepage/blog/) for more info on this if you'd like.
+Check out the [blog](https://aniruddhapisolkar.github.io/website/blog/) for more info on this if you'd like.
 
 </div>
 </article>

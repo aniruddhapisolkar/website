@@ -3,9 +3,9 @@ title: "Part I — Foundations of Mathematical Thought"
 description: "Overview and checkpoint for Part I."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/)
+[Guide contents](/website/portfolio/tsmt/)
 
-Welcome to Part I. If you have just finished [How to use the guide](/homepage/portfolio/tsmt/orientation/), you already know how to read a chapter: try the opening idea yourself, work through the example slowly, then try the problems before checking them.
+Welcome to Part I. If you have just finished [How to use the guide](/website/portfolio/tsmt/orientation/), you already know how to read a chapter: try the opening idea yourself, work through the example slowly, then try the problems before checking them.
 
 This part builds the basic tools you will use everywhere else in this guide. We start small, on paper, with problems you can check by hand. By the end, you should be able to do three things and explain each one in your own words: say clearly what a claim means, say what would count as proof or as a counterexample, and write a short argument that someone else can follow step by step.
 
@@ -22,12 +22,12 @@ None of these ideas is hard on its own. The point of Part I is to take them one 
 
 ## Chapters in this part
 
-- [Chapter 01 — Spot the Structure](/homepage/portfolio/tsmt/chapter-01/)
-- [Chapter 02 — Make Definitions Precise](/homepage/portfolio/tsmt/chapter-02/)
-- [Chapter 03 — Follow the Logic](/homepage/portfolio/tsmt/chapter-03/)
-- [Chapter 04 — Write a Proof Someone Can Check](/homepage/portfolio/tsmt/chapter-04/)
-- [Chapter 05 — Abstract the Rule](/homepage/portfolio/tsmt/chapter-05/)
-- [Chapter 06 — Rebuild a Result From Scratch](/homepage/portfolio/tsmt/chapter-06/)
+- [Chapter 01 — Spot the Structure](/website/portfolio/tsmt/chapter-01/)
+- [Chapter 02 — Make Definitions Precise](/website/portfolio/tsmt/chapter-02/)
+- [Chapter 03 — Follow the Logic](/website/portfolio/tsmt/chapter-03/)
+- [Chapter 04 — Write a Proof Someone Can Check](/website/portfolio/tsmt/chapter-04/)
+- [Chapter 05 — Abstract the Rule](/website/portfolio/tsmt/chapter-05/)
+- [Chapter 06 — Rebuild a Result From Scratch](/website/portfolio/tsmt/chapter-06/)
 
 ## Part I checkpoint
 
@@ -52,4 +52,4 @@ Which positive integers are the difference of two integer squares? Find a rule a
 
 Start by listing small cases by hand, as Chapter 1 teaches: write out squares, subtract in pairs, and look for the pattern in what appears and what never does. A hint to get you started: list square remainders mod 4 — that is, the possible remainders when a square is divided by 4. For the cases that do work, try squares whose bases are 1 or 2 apart, and see what difference that gives you.
 
-Next: [Part II — Problem-Solving Principles](/homepage/portfolio/tsmt/part-ii/)
+Next: [Part II — Problem-Solving Principles](/website/portfolio/tsmt/part-ii/)

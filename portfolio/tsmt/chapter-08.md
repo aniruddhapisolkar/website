@@ -3,7 +3,7 @@ title: "Chapter 08 — Track What Stays the Same or Moves One Way"
 description: "Chapter 8 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part II](/homepage/portfolio/tsmt/part-ii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part II](/website/portfolio/tsmt/part-ii/)
 
 ## Start here
 
@@ -46,6 +46,6 @@ Each domino covers two adjacent squares, which always have opposite colours, so 
 
 ---
 
-Previous: [Chapter 07 — Read the Shape of a Problem](/homepage/portfolio/tsmt/chapter-07/)
+Previous: [Chapter 07 — Read the Shape of a Problem](/website/portfolio/tsmt/chapter-07/)
 
-Next: [Chapter 09 — Use Symmetry Without Losing Cases](/homepage/portfolio/tsmt/chapter-09/)
+Next: [Chapter 09 — Use Symmetry Without Losing Cases](/website/portfolio/tsmt/chapter-09/)

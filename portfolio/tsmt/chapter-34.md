@@ -3,7 +3,7 @@ title: "Chapter 34 — Invent a Problem Worth Solving"
 description: "Chapter 34 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part V](/homepage/portfolio/tsmt/part-v/)
+[Guide contents](/website/portfolio/tsmt/) · [Part V](/website/portfolio/tsmt/part-v/)
 
 ## Start here
 
@@ -46,6 +46,6 @@ It remains to count $p$: count allowed $x$ with $x < s-x$ (to count each pair on
 
 ---
 
-Previous: [Chapter 33 — Run an Experiment That Can Surprise You](/homepage/portfolio/tsmt/chapter-33/)
+Previous: [Chapter 33 — Run an Experiment That Can Surprise You](/website/portfolio/tsmt/chapter-33/)
 
-Next: [Chapter 35 — Decide What to Work On Next](/homepage/portfolio/tsmt/chapter-35/)
+Next: [Chapter 35 — Decide What to Work On Next](/website/portfolio/tsmt/chapter-35/)

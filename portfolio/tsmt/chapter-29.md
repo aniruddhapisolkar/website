@@ -3,7 +3,7 @@ title: "Chapter 29 — Ask What the Data Can Tell You"
 description: "Chapter 29 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part IV](/homepage/portfolio/tsmt/part-iv/)
+[Guide contents](/website/portfolio/tsmt/) · [Part IV](/website/portfolio/tsmt/part-iv/)
 
 ## Start here
 
@@ -51,6 +51,6 @@ Before acting on that prediction, test its assumption. Equalising the mix assume
 
 ---
 
-Previous: [Chapter 28 — Compute, Simulate, and Check](/homepage/portfolio/tsmt/chapter-28/)
+Previous: [Chapter 28 — Compute, Simulate, and Check](/website/portfolio/tsmt/chapter-28/)
 
-Next: [Chapter 30 — Follow Feedback Through a System](/homepage/portfolio/tsmt/chapter-30/)
+Next: [Chapter 30 — Follow Feedback Through a System](/website/portfolio/tsmt/chapter-30/)

@@ -3,7 +3,7 @@ title: "Chapter 30 — Follow Feedback Through a System"
 description: "Chapter 30 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part IV](/homepage/portfolio/tsmt/part-iv/)
+[Guide contents](/website/portfolio/tsmt/) · [Part IV](/website/portfolio/tsmt/part-iv/)
 
 ## Start here
 
@@ -54,6 +54,6 @@ To check a group claim, write how the group result is built and test a tiny case
 
 ---
 
-Previous: [Chapter 29 — Ask What the Data Can Tell You](/homepage/portfolio/tsmt/chapter-29/)
+Previous: [Chapter 29 — Ask What the Data Can Tell You](/website/portfolio/tsmt/chapter-29/)
 
-Next: [Part IV checkpoint](/homepage/portfolio/tsmt/part-iv/#part-iv-checkpoint)
+Next: [Part IV checkpoint](/website/portfolio/tsmt/part-iv/#part-iv-checkpoint)

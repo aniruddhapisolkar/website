@@ -3,7 +3,7 @@ title: "Chapter 02 — Make Definitions Precise"
 description: "Chapter 2 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part I](/homepage/portfolio/tsmt/part-i/)
+[Guide contents](/website/portfolio/tsmt/) · [Part I](/website/portfolio/tsmt/part-i/)
 
 ## Start here
 
@@ -62,6 +62,6 @@ A property that does not change is "greater than 0". Both $1/2$ and $2/4$ are gr
 
 ---
 
-Previous: [Chapter 01 — Spot the Structure](/homepage/portfolio/tsmt/chapter-01/)
+Previous: [Chapter 01 — Spot the Structure](/website/portfolio/tsmt/chapter-01/)
 
-Next: [Chapter 03 — Follow the Logic](/homepage/portfolio/tsmt/chapter-03/)
+Next: [Chapter 03 — Follow the Logic](/website/portfolio/tsmt/chapter-03/)

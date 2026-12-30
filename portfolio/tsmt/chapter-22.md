@@ -3,7 +3,7 @@ title: "Chapter 22 — Estimate Growth With Bounds"
 description: "Chapter 22 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part III](/homepage/portfolio/tsmt/part-iii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part III](/website/portfolio/tsmt/part-iii/)
 
 ## Start here
 
@@ -54,6 +54,6 @@ Notice the contrast with the worked example. There, blocks grew without bound, s
 
 ---
 
-Previous: [Chapter 21 — Reason With Probability](/homepage/portfolio/tsmt/chapter-21/)
+Previous: [Chapter 21 — Reason With Probability](/website/portfolio/tsmt/chapter-21/)
 
-Next: [Chapter 23 — See the Same Fact in Two Ways](/homepage/portfolio/tsmt/chapter-23/)
+Next: [Chapter 23 — See the Same Fact in Two Ways](/website/portfolio/tsmt/chapter-23/)

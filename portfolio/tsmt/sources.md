@@ -3,7 +3,7 @@ title: "Sources and Synthesis"
 description: "The source texts and the ideas developed from them."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/)
+[Guide contents](/website/portfolio/tsmt/)
 
 
 This guide draws on three books about mathematical problem solving and technical judgment. The chapter sequence, explanations, examples, and practice tasks are written for this guide.
@@ -12,9 +12,9 @@ This guide draws on three books about mathematical problem solving and technical
 
 | Book | Ideas that carry into these chapters |
 |---|---|
-| Richard W. Hamming, *The Art of Doing Science and Engineering: Learning to Learn* | Estimation, computation as a way to gain insight, and judgment about which problems are worth pursuing. See Chs. [26](/homepage/portfolio/tsmt/chapter-26/), [28](/homepage/portfolio/tsmt/chapter-28/), [30](/homepage/portfolio/tsmt/chapter-30/), and 35. |
-| Sandor Lehoczky and Richard Rusczyk, *The Art of Problem Solving, Volume 1: The Basics* | Proof techniques, counting, working backwards, and the practice of trying to explain why a method works. See Chs. [4](/homepage/portfolio/tsmt/chapter-04/), [10](/homepage/portfolio/tsmt/chapter-10/), [12](/homepage/portfolio/tsmt/chapter-12/), [13](/homepage/portfolio/tsmt/chapter-13/), and 17. |
-| Sandor Lehoczky and Richard Rusczyk, *The Art of Problem Solving, Volume 2: And Beyond* | Looking for correspondences, transforming a problem, and using structure to generalize. See Chs. [14](/homepage/portfolio/tsmt/chapter-14/), [15](/homepage/portfolio/tsmt/chapter-15/), [18](/homepage/portfolio/tsmt/chapter-18/), [19](/homepage/portfolio/tsmt/chapter-19/), and 24. |
+| Richard W. Hamming, *The Art of Doing Science and Engineering: Learning to Learn* | Estimation, computation as a way to gain insight, and judgment about which problems are worth pursuing. See Chs. [26](/website/portfolio/tsmt/chapter-26/), [28](/website/portfolio/tsmt/chapter-28/), [30](/website/portfolio/tsmt/chapter-30/), and 35. |
+| Sandor Lehoczky and Richard Rusczyk, *The Art of Problem Solving, Volume 1: The Basics* | Proof techniques, counting, working backwards, and the practice of trying to explain why a method works. See Chs. [4](/website/portfolio/tsmt/chapter-04/), [10](/website/portfolio/tsmt/chapter-10/), [12](/website/portfolio/tsmt/chapter-12/), [13](/website/portfolio/tsmt/chapter-13/), and 17. |
+| Sandor Lehoczky and Richard Rusczyk, *The Art of Problem Solving, Volume 2: And Beyond* | Looking for correspondences, transforming a problem, and using structure to generalize. See Chs. [14](/website/portfolio/tsmt/chapter-14/), [15](/website/portfolio/tsmt/chapter-15/), [18](/website/portfolio/tsmt/chapter-18/), [19](/website/portfolio/tsmt/chapter-19/), and 24. |
 
 ## How the pieces fit together
 
@@ -24,4 +24,4 @@ Across all five parts, the same test applies. A small example should help you di
 
 ## Familiar examples
 
-Some chapters use standard examples from mathematical problem solving. The missing-corner chessboard in Chapter [8](/homepage/portfolio/tsmt/chapter-08/) demonstrates an invariant. The six-person argument in Chapter [9](/homepage/portfolio/tsmt/chapter-09/) is the upper-bound direction of the classical Ramsey result for triples. The prime-producing polynomial in Chapter [31](/homepage/portfolio/tsmt/chapter-31/) is a standard example of a pattern that eventually fails. Their purpose here is to make the choice of reasoning visible.
+Some chapters use standard examples from mathematical problem solving. The missing-corner chessboard in Chapter [8](/website/portfolio/tsmt/chapter-08/) demonstrates an invariant. The six-person argument in Chapter [9](/website/portfolio/tsmt/chapter-09/) is the upper-bound direction of the classical Ramsey result for triples. The prime-producing polynomial in Chapter [31](/website/portfolio/tsmt/chapter-31/) is a standard example of a pattern that eventually fails. Their purpose here is to make the choice of reasoning visible.

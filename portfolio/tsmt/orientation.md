@@ -3,7 +3,7 @@ title: "How to use the guide"
 description: "How to study and practice with the guide."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/)
+[Guide contents](/website/portfolio/tsmt/)
 
 Learn to solve problems when nobody has told you which method to use. You'll start with small examples you can check by hand, then learn to prove claims, choose strategies, test models, and ask questions of your own.
 
@@ -11,7 +11,7 @@ Learn to solve problems when nobody has told you which method to use. You'll sta
 
 You can begin with basic arithmetic, fractions, and simple equations. When a new term appears, read its example and try making one of your own. Part I explains what a proof asks you to do, one step at a time.
 
-Start with Chapter [1](/homepage/portfolio/tsmt/chapter-01/) and follow the chapter order through Part I. If you already write proofs, try the checkpoint at the end of [Part I — Foundations of Mathematical Thought](/homepage/portfolio/tsmt/part-i/). If you can finish it and explain each step, start Part II.
+Start with Chapter [1](/website/portfolio/tsmt/chapter-01/) and follow the chapter order through Part I. If you already write proofs, try the checkpoint at the end of [Part I — Foundations of Mathematical Thought](/website/portfolio/tsmt/part-i/). If you can finish it and explain each step, start Part II.
 
 ## How to study one chapter
 
@@ -47,9 +47,9 @@ Keep a few old solutions. Rework one later using a different method or with a co
 
 ## Reference pages
 
-- [AI Tutor Protocol](/homepage/portfolio/tsmt/tutor-protocol/) gives a ready-to-use prompt and a ladder of small hints. The chapter practice and checks work on their own.
-- [Principle Map](/homepage/portfolio/tsmt/principle-map/) shows what to review and how to choose a strategy.
-- [Glossary](/homepage/portfolio/tsmt/glossary/) defines terms in plain language and points to examples.
-- [Sources and Synthesis](/homepage/portfolio/tsmt/sources/) credits the books that informed the guide.
+- [AI Tutor Protocol](/website/portfolio/tsmt/tutor-protocol/) gives a ready-to-use prompt and a ladder of small hints. The chapter practice and checks work on their own.
+- [Principle Map](/website/portfolio/tsmt/principle-map/) shows what to review and how to choose a strategy.
+- [Glossary](/website/portfolio/tsmt/glossary/) defines terms in plain language and points to examples.
+- [Sources and Synthesis](/website/portfolio/tsmt/sources/) credits the books that informed the guide.
 
-[Start reading →](/homepage/portfolio/tsmt/chapter-01/)
+[Start reading →](/website/portfolio/tsmt/chapter-01/)

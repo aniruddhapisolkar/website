@@ -3,7 +3,7 @@ title: "Chapter 01 — Spot the Structure"
 description: "Chapter 1 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part I](/homepage/portfolio/tsmt/part-i/)
+[Guide contents](/website/portfolio/tsmt/) · [Part I](/website/portfolio/tsmt/part-i/)
 
 ## Start here
 
@@ -71,6 +71,6 @@ Notice how both answers put the structure first: in Practice, which rule does "s
 
 ---
 
-Previous: [Orientation](/homepage/portfolio/tsmt/orientation/)
+Previous: [Orientation](/website/portfolio/tsmt/orientation/)
 
-Next: [Chapter 02 — Make Definitions Precise](/homepage/portfolio/tsmt/chapter-02/)
+Next: [Chapter 02 — Make Definitions Precise](/website/portfolio/tsmt/chapter-02/)

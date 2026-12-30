@@ -3,7 +3,7 @@ title: "Chapter 24 — Combine Strategies and Know When to Switch"
 description: "Chapter 24 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part III](/homepage/portfolio/tsmt/part-iii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part III](/website/portfolio/tsmt/part-iii/)
 
 ## Start here
 
@@ -64,6 +64,6 @@ That completes Part III, and the part where moves stop arriving one at a time. P
 
 ---
 
-Previous: [Chapter 23 — See the Same Fact in Two Ways](/homepage/portfolio/tsmt/chapter-23/)
+Previous: [Chapter 23 — See the Same Fact in Two Ways](/website/portfolio/tsmt/chapter-23/)
 
-Next: [Part III checkpoint](/homepage/portfolio/tsmt/part-iii/#part-iii-checkpoint)
+Next: [Part III checkpoint](/website/portfolio/tsmt/part-iii/#part-iii-checkpoint)

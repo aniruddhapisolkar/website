@@ -3,7 +3,7 @@ title: "Chapter 23 — See the Same Fact in Two Ways"
 description: "Chapter 23 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part III](/homepage/portfolio/tsmt/part-iii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part III](/website/portfolio/tsmt/part-iii/)
 
 ## Start here
 
@@ -50,6 +50,6 @@ Both versions count two copies of the same sum. The arithmetic makes the column 
 
 ---
 
-Previous: [Chapter 22 — Estimate Growth With Bounds](/homepage/portfolio/tsmt/chapter-22/)
+Previous: [Chapter 22 — Estimate Growth With Bounds](/website/portfolio/tsmt/chapter-22/)
 
-Next: [Chapter 24 — Combine Strategies and Know When to Switch](/homepage/portfolio/tsmt/chapter-24/)
+Next: [Chapter 24 — Combine Strategies and Know When to Switch](/website/portfolio/tsmt/chapter-24/)

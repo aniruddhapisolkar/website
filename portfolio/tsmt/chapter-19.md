@@ -3,7 +3,7 @@ title: "Chapter 19 — Recognize the Same Structure in Disguise"
 description: "Chapter 19 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part III](/homepage/portfolio/tsmt/part-iii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part III](/website/portfolio/tsmt/part-iii/)
 
 ## Start here
 
@@ -50,6 +50,6 @@ Notice the lesson connecting Practice and Stretch. First check cheap local prope
 
 ---
 
-Previous: [Chapter 18 — Generalize Without Breaking the Argument](/homepage/portfolio/tsmt/chapter-18/)
+Previous: [Chapter 18 — Generalize Without Breaking the Argument](/website/portfolio/tsmt/chapter-18/)
 
-Next: [Chapter 20 — Prove an Answer Is Best](/homepage/portfolio/tsmt/chapter-20/)
+Next: [Chapter 20 — Prove an Answer Is Best](/website/portfolio/tsmt/chapter-20/)

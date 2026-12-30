@@ -3,7 +3,7 @@ title: "Chapter 06 — Rebuild a Result From Scratch"
 description: "Chapter 6 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part I](/homepage/portfolio/tsmt/part-i/)
+[Guide contents](/website/portfolio/tsmt/) · [Part I](/website/portfolio/tsmt/part-i/)
 
 ## Start here
 
@@ -65,6 +65,6 @@ That completes Part I. You can now define terms precisely, follow logic without 
 
 ---
 
-Previous: [Chapter 05 — Abstract the Rule](/homepage/portfolio/tsmt/chapter-05/)
+Previous: [Chapter 05 — Abstract the Rule](/website/portfolio/tsmt/chapter-05/)
 
-Next: [Part I checkpoint](/homepage/portfolio/tsmt/part-i/#part-i-checkpoint)
+Next: [Part I checkpoint](/website/portfolio/tsmt/part-i/#part-i-checkpoint)

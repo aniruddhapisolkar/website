@@ -3,7 +3,7 @@ title: "Chapter 14 — Split Problems and Choose a Standard Form"
 description: "Chapter 14 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part II](/homepage/portfolio/tsmt/part-ii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part II](/website/portfolio/tsmt/part-ii/)
 
 ## Start here
 
@@ -51,6 +51,6 @@ So the two lowest-terms fractions are identical. Existence was the easy half —
 
 ---
 
-Previous: [Chapter 13 — Use the Pigeonhole Principle](/homepage/portfolio/tsmt/chapter-13/)
+Previous: [Chapter 13 — Use the Pigeonhole Principle](/website/portfolio/tsmt/chapter-13/)
 
-Next: [Chapter 15 — Change the Representation](/homepage/portfolio/tsmt/chapter-15/)
+Next: [Chapter 15 — Change the Representation](/website/portfolio/tsmt/chapter-15/)

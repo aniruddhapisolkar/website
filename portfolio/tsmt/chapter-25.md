@@ -3,7 +3,7 @@ title: "Chapter 25 — Build a Model and Test It"
 description: "Chapter 25 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part IV](/homepage/portfolio/tsmt/part-iv/)
+[Guide contents](/website/portfolio/tsmt/) · [Part IV](/website/portfolio/tsmt/part-iv/)
 
 ## Start here
 
@@ -51,6 +51,6 @@ For Practice, the constant-rate model assumes the inflow never changes and nothi
 
 ---
 
-Previous: [Chapter 24 — Combine Strategies and Know When to Switch](/homepage/portfolio/tsmt/chapter-24/)
+Previous: [Chapter 24 — Combine Strategies and Know When to Switch](/website/portfolio/tsmt/chapter-24/)
 
-Next: [Chapter 26 — Estimate Before You Calculate](/homepage/portfolio/tsmt/chapter-26/)
+Next: [Chapter 26 — Estimate Before You Calculate](/website/portfolio/tsmt/chapter-26/)

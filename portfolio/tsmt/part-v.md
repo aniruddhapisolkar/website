@@ -3,7 +3,7 @@ title: "Part V — Independent Mathematical Research"
 description: "Overview and checkpoint for Part V."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/)
+[Guide contents](/website/portfolio/tsmt/)
 
 Welcome to the last part of the guide. Everything before this point had a teacher's hand on the tiller: chapters chose the problems, named the methods, and told you when to switch. Part V takes the hand away.
 
@@ -21,11 +21,11 @@ Finally, recalibrate what success looks like. There is no rule that you must set
 
 ## Chapters in this part
 
-- [Chapter 31 — Turn a Pattern Into a Conjecture](/homepage/portfolio/tsmt/chapter-31/)
-- [Chapter 32 — Find Counterexamples and Test the Boundaries](/homepage/portfolio/tsmt/chapter-32/)
-- [Chapter 33 — Run an Experiment That Can Surprise You](/homepage/portfolio/tsmt/chapter-33/)
-- [Chapter 34 — Invent a Problem Worth Solving](/homepage/portfolio/tsmt/chapter-34/)
-- [Chapter 35 — Decide What to Work On Next](/homepage/portfolio/tsmt/chapter-35/)
+- [Chapter 31 — Turn a Pattern Into a Conjecture](/website/portfolio/tsmt/chapter-31/)
+- [Chapter 32 — Find Counterexamples and Test the Boundaries](/website/portfolio/tsmt/chapter-32/)
+- [Chapter 33 — Run an Experiment That Can Surprise You](/website/portfolio/tsmt/chapter-33/)
+- [Chapter 34 — Invent a Problem Worth Solving](/website/portfolio/tsmt/chapter-34/)
+- [Chapter 35 — Decide What to Work On Next](/website/portfolio/tsmt/chapter-35/)
 
 ## Part V checkpoint
 

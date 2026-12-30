@@ -3,7 +3,7 @@ title: "Chapter 31 — Turn a Pattern Into a Conjecture"
 description: "Chapter 31 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part V](/homepage/portfolio/tsmt/part-v/)
+[Guide contents](/website/portfolio/tsmt/) · [Part V](/website/portfolio/tsmt/part-v/)
 
 ## Start here
 
@@ -50,6 +50,6 @@ Where did primality matter? In the step "a prime dividing a product divides a fa
 
 ---
 
-Previous: [Chapter 30 — Follow Feedback Through a System](/homepage/portfolio/tsmt/chapter-30/)
+Previous: [Chapter 30 — Follow Feedback Through a System](/website/portfolio/tsmt/chapter-30/)
 
-Next: [Chapter 32 — Find Counterexamples and Test the Boundaries](/homepage/portfolio/tsmt/chapter-32/)
+Next: [Chapter 32 — Find Counterexamples and Test the Boundaries](/website/portfolio/tsmt/chapter-32/)

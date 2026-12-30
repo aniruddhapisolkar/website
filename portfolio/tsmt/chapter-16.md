@@ -3,7 +3,7 @@ title: "Chapter 16 — Build an Object or an Algorithm"
 description: "Chapter 16 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part II](/homepage/portfolio/tsmt/part-ii/)
+[Guide contents](/website/portfolio/tsmt/) · [Part II](/website/portfolio/tsmt/part-ii/)
 
 ## Start here
 
@@ -52,6 +52,6 @@ That last check is part of the construction habit: after building the object, ve
 
 ---
 
-Previous: [Chapter 15 — Change the Representation](/homepage/portfolio/tsmt/chapter-15/)
+Previous: [Chapter 15 — Change the Representation](/website/portfolio/tsmt/chapter-15/)
 
-Next: [Chapter 17 — Work Backwards From the Goal](/homepage/portfolio/tsmt/chapter-17/)
+Next: [Chapter 17 — Work Backwards From the Goal](/website/portfolio/tsmt/chapter-17/)

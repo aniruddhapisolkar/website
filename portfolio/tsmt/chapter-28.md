@@ -3,7 +3,7 @@ title: "Chapter 28 — Compute, Simulate, and Check"
 description: "Chapter 28 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part IV](/homepage/portfolio/tsmt/part-iv/)
+[Guide contents](/website/portfolio/tsmt/) · [Part IV](/website/portfolio/tsmt/part-iv/)
 
 ## Start here
 
@@ -57,6 +57,6 @@ Validation is a different question, about real dice. Collect many throws of the 
 
 ---
 
-Previous: [Chapter 27 — Check Units and Scaling](/homepage/portfolio/tsmt/chapter-27/)
+Previous: [Chapter 27 — Check Units and Scaling](/website/portfolio/tsmt/chapter-27/)
 
-Next: [Chapter 29 — Ask What the Data Can Tell You](/homepage/portfolio/tsmt/chapter-29/)
+Next: [Chapter 29 — Ask What the Data Can Tell You](/website/portfolio/tsmt/chapter-29/)

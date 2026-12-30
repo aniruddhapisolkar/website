@@ -1,6 +1,6 @@
 # Aniruddha's personal website
 
-**Website:** [aniruddhapisolkar.github.io/homepage](https://aniruddhapisolkar.github.io/homepage/)
+**Website:** [aniruddhapisolkar.github.io/website](https://aniruddhapisolkar.github.io/website/)
 
 Built with [Leafpress](https://leafpress.in). Everything is edited in GitHub using Markdown.
 

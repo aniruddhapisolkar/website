@@ -3,7 +3,7 @@ title: "Part IV — Applied Mathematical Reasoning"
 description: "Overview and checkpoint for Part IV."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/)
+[Guide contents](/website/portfolio/tsmt/)
 
 Parts I to III worked inside mathematics. Claims there followed from stated assumptions, and your job was to make the logic airtight. Part IV walks outside, into situations where the assumptions themselves are choices — and might be wrong.
 
@@ -22,12 +22,12 @@ None of this replaces the earlier parts. Modelling still needs definitions and l
 
 ## Chapters in this part
 
-- [Chapter 25 — Build a Model and Test It](/homepage/portfolio/tsmt/chapter-25/)
-- [Chapter 26 — Estimate Before You Calculate](/homepage/portfolio/tsmt/chapter-26/)
-- [Chapter 27 — Check Units and Scaling](/homepage/portfolio/tsmt/chapter-27/)
-- [Chapter 28 — Compute, Simulate, and Check](/homepage/portfolio/tsmt/chapter-28/)
-- [Chapter 29 — Ask What the Data Can Tell You](/homepage/portfolio/tsmt/chapter-29/)
-- [Chapter 30 — Follow Feedback Through a System](/homepage/portfolio/tsmt/chapter-30/)
+- [Chapter 25 — Build a Model and Test It](/website/portfolio/tsmt/chapter-25/)
+- [Chapter 26 — Estimate Before You Calculate](/website/portfolio/tsmt/chapter-26/)
+- [Chapter 27 — Check Units and Scaling](/website/portfolio/tsmt/chapter-27/)
+- [Chapter 28 — Compute, Simulate, and Check](/website/portfolio/tsmt/chapter-28/)
+- [Chapter 29 — Ask What the Data Can Tell You](/website/portfolio/tsmt/chapter-29/)
+- [Chapter 30 — Follow Feedback Through a System](/website/portfolio/tsmt/chapter-30/)
 
 ## Part IV checkpoint
 
@@ -52,4 +52,4 @@ A desk serves five customers per minute. Compare two six-minute arrival schedule
 
 Both schedules average five arrivals per minute — exactly the service capacity. The steady schedule should behave politely. The alternating schedule, with its bursts of ten, will not, and the difference between them is the point: an average arrival rate, on its own, tells you almost nothing about queues or waiting. Work minute by minute, adding arrivals, then serving five, then recording the queue that remains. Then ask what changes if the desk could serve six per minute instead.
 
-Next: [Part V — Independent Mathematical Research](/homepage/portfolio/tsmt/part-v/)
+Next: [Part V — Independent Mathematical Research](/website/portfolio/tsmt/part-v/)

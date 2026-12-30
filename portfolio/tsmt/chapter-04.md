@@ -3,7 +3,7 @@ title: "Chapter 04 — Write a Proof Someone Can Check"
 description: "Chapter 4 of The Structure of Mathematical Thought."
 ---
 
-[Guide contents](/homepage/portfolio/tsmt/) · [Part I](/homepage/portfolio/tsmt/part-i/)
+[Guide contents](/website/portfolio/tsmt/) · [Part I](/website/portfolio/tsmt/part-i/)
 
 ## Start here
 
@@ -49,7 +49,7 @@ Notice that only the first row looks like the proof above. If your goal is exist
 Try Practice first, using the same method as the worked example: write both odd numbers in the form $2j+1$ and $2k+1$, multiply, and reshape the result until it matches the definition of odd. Then, for Stretch, pause and choose your first move from the table before you write anything.
 
 - **Practice.** Prove the product of two odd integers is odd. Why does the last step hold?
-- **Stretch.** Prove $\sqrt{2}$ is irrational. Use Chapter [3](/homepage/portfolio/tsmt/chapter-03/): assume $\sqrt{2}=a/b$ in lowest terms.
+- **Stretch.** Prove $\sqrt{2}$ is irrational. Use Chapter [3](/website/portfolio/tsmt/chapter-03/): assume $\sqrt{2}=a/b$ in lowest terms.
 
 For Stretch, "irrational" means not expressible as a fraction of integers. The table suggests the move for impossibility claims: assume such a fraction exists, in lowest terms, and look for a contradiction. Follow where the evenness leads, step by step.
 
@@ -69,6 +69,6 @@ Notice how this proof used earlier chapters without announcing it: precise defin
 
 ---
 
-Previous: [Chapter 03 — Follow the Logic](/homepage/portfolio/tsmt/chapter-03/)
+Previous: [Chapter 03 — Follow the Logic](/website/portfolio/tsmt/chapter-03/)
 
-Next: [Chapter 05 — Abstract the Rule](/homepage/portfolio/tsmt/chapter-05/)
+Next: [Chapter 05 — Abstract the Rule](/website/portfolio/tsmt/chapter-05/)
