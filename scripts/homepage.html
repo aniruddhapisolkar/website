@@ -1028,7 +1028,7 @@ class Canopy{constructor(){const n=NX*NY;this.ox=new Float32Array(n);this.oy=new
 &lt;script&gt;// ---------- WebGL2: every mark is an instanced brushstroke ----------
 const GLSL_COMMON=`#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;precision highp sampler2DShadow;
-uniform mat4 uVP,uSVP;uniform vec3 uSun,uEye,uRight,uUp,uC;uniform float uT;uniform vec4 uLeap,uLeap2,uFlight,uBoat;uniform vec3 uBird,uPost,uBow;uniform int uKind;uniform sampler2D uField;uniform sampler2D uShadow;
+uniform mat4 uVP,uSVP;uniform vec3 uSun,uEye,uRight,uUp,uC;uniform float uT;uniform vec4 uLeap,uLeap2,uFlight,uFlight2,uBoat;uniform vec3 uBird,uPost,uBow;uniform int uKind;uniform sampler2D uField;uniform sampler2D uShadow;
 const float TAU=6.2831853;
 float sun(vec3 p,float rad){vec4 q=uSVP*vec4(p,1.);vec3 s=q.xyz*.5+.5;float a=0.;
  for(int i=0;i&lt;16;i++){float f=(float(i)+.5)/16.;float r=sqrt(f)*rad,t=float(i)*2.39996;a+=smoothstep(-.0012,.0012,texture(uShadow,s.xy+vec2(cos(t),sin(t))*r).r-s.z+.0022);}return a/16.;}
@@ -1086,7 +1086,8 @@ void main(){
  if(uKind==0&amp;&amp;aP.w&lt;0.){
  float age=uLeap.x,dir=uLeap.y;
  if(aP.w== -2.){
- float b=uFlight.x,d=uFlight.y,lag=aAn.x,s=aAn.y;
+ float b=uFlight.x,spd=uFlight.y,lag=aAn.x,s=aAn.y*uFlight2.w;
+ float hd=uFlight2.z,ch=cos(hd),sh=sin(hd);
  float time=b-lag*.235,cycle=time*(14.6+ph*2.7)+ph*8.;
  float beat=smoothstep(-.24,.62,sin(time*2.35+ph*6.));
  float bank=.34*sin(time*1.63+ph*5.)-.12;
@@ -1097,15 +1098,16 @@ void main(){
  p.x-=outer*beat*.21*(1.-cos(cycle));
  p.y+=rise;
  p.yz=mat2(cos(bank),sin(bank),-sin(bank),cos(bank))*vec2(p.y,reach);
- float path=b*3.28-9.6-lag;
- float yaw=.36+.22*sin(time*1.2+ph*4.)+.024*path;
- mat2 turn=mat2(cos(yaw),sin(yaw),-sin(yaw),cos(yaw));
+ float path=b*spd-10.2-lag;
+ float yaw=hd+.18*sin(time*1.2+ph*4.)+.018*path;
+ mat2 turn=mat2(cos(yaw),-sin(yaw),sin(yaw),cos(yaw));
  p.xz=turn*p.xz;t.xz=turn*t.xz;
  p*=s;len*=s;wid*=s;
- p.x=(p.x+path)*d;t.x*=d;
- p.z+=-2.1-lag*.66+path*.26+.52*sin(time+ph*4.);
- p.y+=6.56+uFlight.z+.38*sin(time*1.32+ph*8.)+uFlight.w*(b-3.)-.052*beat*sin(cycle-.42)+.08*path;
- float fade=1.-smoothstep(6.25,8.6,abs(path));
+ float drift=.52*sin(time+ph*4.)+lag*.62;
+ p.x+=uFlight2.x+ch*path-sh*drift;
+ p.z+=uFlight2.y+sh*path+ch*drift;
+ p.y+=6.35+uFlight.z+.40*sin(time*1.32+ph*8.)+uFlight.w*(b-3.)-.052*beat*sin(cycle-.42);
+ float fade=1.-smoothstep(6.8,9.6,abs(path));
  if(b&lt;0.||fade&lt;=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
  len*=fade;wid*=fade;
  }else{
@@ -1254,7 +1256,7 @@ class Painter{constructor(canvas,clear=false){this.clear=clear;const gl=this.gl=
   const ms=this.ms=gl.createFramebuffer();bin.push(()=&gt;gl.deleteFramebuffer(ms));gl.bindFramebuffer(gl.FRAMEBUFFER,this.ms);[gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1].forEach(a=&gt;gl.framebufferRenderbuffer(gl.FRAMEBUFFER,a,gl.RENDERBUFFER,rb(gl.RGBA8)));gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb(gl.DEPTH_COMPONENT24));
   const tx=()=&gt;{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,w,hh);this.tp(gl.LINEAR);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);bin.push(()=&gt;{gl.deleteTexture(t);gl.deleteFramebuffer(f)});return{t,f}};
   this.a=tx();this.h=tx();this.c=tx()}
- common(P,o){const gl=this.gl,u=P.u;gl.useProgram(P.p);gl.uniformMatrix4fv(u.uVP,false,this.vp);gl.uniformMatrix4fv(u.uSVP,false,this.svp);gl.uniform3fv(u.uSun,SUN);u.uEye&amp;&amp;gl.uniform3fv(u.uEye,CAM.eye);u.uRight&amp;&amp;gl.uniform3fv(u.uRight,VIEW.x);u.uUp&amp;&amp;gl.uniform3fv(u.uUp,VIEW.y);u.uC&amp;&amp;gl.uniform3fv(u.uC,TREE_C);gl.uniform1f(u.uT,o.t);if(u.uLeap){gl.uniform4fv(u.uLeap,o.leap);u.uLeap2&amp;&amp;gl.uniform4fv(u.uLeap2,o.leap2);gl.uniform4fv(u.uFlight,o.flight)}u.uBird&amp;&amp;gl.uniform3fv(u.uBird,o.bird||[0,0,0]);u.uBoat&amp;&amp;gl.uniform4f(u.uBoat,BOAT.x,0,BOAT.z,BOAT.yaw);u.uPost&amp;&amp;gl.uniform3fv(u.uPost,BOAT.postW);u.uBow&amp;&amp;gl.uniform3fv(u.uBow,BOAT.bowW);gl.uniform1f(u.uBuild,o.build??1);
+ common(P,o){const gl=this.gl,u=P.u;gl.useProgram(P.p);gl.uniformMatrix4fv(u.uVP,false,this.vp);gl.uniformMatrix4fv(u.uSVP,false,this.svp);gl.uniform3fv(u.uSun,SUN);u.uEye&amp;&amp;gl.uniform3fv(u.uEye,CAM.eye);u.uRight&amp;&amp;gl.uniform3fv(u.uRight,VIEW.x);u.uUp&amp;&amp;gl.uniform3fv(u.uUp,VIEW.y);u.uC&amp;&amp;gl.uniform3fv(u.uC,TREE_C);gl.uniform1f(u.uT,o.t);if(u.uLeap){gl.uniform4fv(u.uLeap,o.leap);u.uLeap2&amp;&amp;gl.uniform4fv(u.uLeap2,o.leap2);gl.uniform4fv(u.uFlight,o.flight);u.uFlight2&amp;&amp;gl.uniform4fv(u.uFlight2,o.flight2)}u.uBird&amp;&amp;gl.uniform3fv(u.uBird,o.bird||[0,0,0]);u.uBoat&amp;&amp;gl.uniform4f(u.uBoat,BOAT.x,0,BOAT.z,BOAT.yaw);u.uPost&amp;&amp;gl.uniform3fv(u.uPost,BOAT.postW);u.uBow&amp;&amp;gl.uniform3fv(u.uBow,BOAT.bowW);gl.uniform1f(u.uBuild,o.build??1);
   gl.uniform1i(u.uDepth,o.depth?1:0);u.uField&amp;&amp;gl.uniform1i(u.uField,1);u.uShadow&amp;&amp;gl.uniform1i(u.uShadow,2);u.uBrush&amp;&amp;gl.uniform1i(u.uBrush,3)}
  frame(o){const gl=this.gl;const pj=persp(CAM.fov,10,60),F=window.PW_SQ?PW_SQ(this.w,this.hh):{s:this.mn,x:this.w/2,y:this.hh/2};this.sq=F.s;pj[0]*=F.s/this.w;pj[5]*=F.s/this.hh;pj[8]=-(2*F.x/this.w-1);pj[9]=-(1-2*F.y/this.hh);this.vp=mul4(pj,VIEW.m);if(o.field){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,this.field);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,NX,NY,gl.RGBA,gl.FLOAT,o.field)}
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,this.field);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D_ARRAY,this.brush);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
@@ -1397,7 +1399,7 @@ function listen(){if(!ax||ax.state!==&#x27;running&#x27;||!stuff)return;const t=
   if(e&gt;.11&amp;&amp;clock&gt;creakAt){snd.creak(t,.55,clamp(hand.x/4,-.6,.6));creakAt=clock+5+Math.random()*3}
   if(bird.open&gt;.6&amp;&amp;!bird.shown){bird.shown=true;snd.feathers(t+.15,1)}if(bird.open&lt;.1)bird.shown=false}}
 let jumpAt=14+Math.random()*6,flyAt=25+Math.random()*8,flightDir=Math.random()&lt;.5?-1:1;
-let leap=[-10,1,0,4],leap2=[2.25,0,4.6,.84],flight=[-10,1,0,0],hit=false;
+let leap=[-10,1,0,4],leap2=[2.25,0,4.6,.84],flight=[-10,3.28,0,0],flight2=[0,-2.1,0,1],hit=false;
 function splash(entry){
  if(!snd||!ax||ax.state!==&#x27;running&#x27;||muted)return;
  const t=ax.currentTime+.005,pan=clamp((leap[2]+(entry?leap2[0]:0))*.12,-.85,.85);
@@ -1467,9 +1469,19 @@ function visits(){
  jumpAt=clock+12+Math.random()*26;hit=false;splash(false)}
  if(leap[0]&gt;=0){leap[0]+=Math.min(lastDt,.1);if(!hit&amp;&amp;leap[0]&gt;=leap2[3]*.94){hit=true;splash(true)}if(leap[0]&gt;leap2[3]+1.72)leap[0]=-10}
  if(clock&gt;=flyAt){
- flightDir*=-1;flight=[0,flightDir,.28+Math.random()*.8,Math.random()*.4-.2];
- flyAt=clock+40+35*Math.random();if(snd&amp;&amp;ax.state===&#x27;running&#x27;)snd.bird(ax.currentTime+1.6,1,.55,-flightDir*.42)}
- if(flight[0]&gt;=0){flight[0]+=Math.min(lastDt,.1);if(flight[0]&gt;7)flight[0]=-10}
+ const fromLeft=Math.random()&lt;.5;
+ const hd=(fromLeft?0:Math.PI)+(Math.random()-.5)*.95;
+ const spd=2.45+Math.random()*1.95;
+ const baseY=-.4+Math.random()*2.35;
+ const slopeY=(Math.random()-.5)*.72;
+ const offX=(Math.random()-.5)*2.4;
+ const offZ=-4.2+Math.random()*4.0;
+ const sc=.78+Math.random()*.38;
+ flight=[0,spd,baseY,slopeY];
+ flight2=[offX,offZ,hd,sc];
+ flyAt=clock+24+34*Math.random();
+ if(snd&amp;&amp;ax.state===&#x27;running&#x27;)snd.bird(ax.currentTime+1.4,Math.floor(Math.random()*3),.55,fromLeft?-.48:.48)}
+ if(flight[0]&gt;=0){flight[0]+=Math.min(lastDt,.1);if(flight[0]&gt;21/flight[1]+1.5)flight[0]=-10}
 }
 addEventListener(&#x27;pointerdown&#x27;,wake,{once:true});
 
@@ -1478,7 +1490,7 @@ function frame(ts){requestAnimationFrame(frame);const raw=(performance.now()-pre
  if(allAt===null&amp;&amp;parts===JOBS.length&amp;&amp;Object.keys(ORDER).every(k=&gt;start[k]!==undefined)){start.egret=Math.max(start.egret,start.leaf+ORDER.leaf[1]);allAt=start.egret}
  moveHand(dt);acc=Math.min(acc+dt,.06);while(acc&gt;=ST){C.step(ST,{x:hand.x,y:hand.y,vx:hand.vx,vy:hand.vy,p:hand.p,r:hand.r,grip:hand.grip,limit:.12});acc-=ST}
  const bp=moveBird(dt);listen();let px=null;if(hand.a&gt;.004&amp;&amp;ghost.on){px=fieldToPx(hand.x,hand.y);const F=window.PW_SQ?PW_SQ(W,H):{s:Math.min(W,H),x:W/2,y:H/2},s=1080/F.s;px=[px[0]+F.x*s-540,px[1]+(H-F.y)*s-540,24,hand.a]}
- visits();P.frame({leap,leap2,flight,t:(clock%LOOP)/LOOP,field:C.upload(),hand:px,bird:bp,builds:prog});rec.n++}
+ visits();P.frame({leap,leap2,flight,flight2,t:(clock%LOOP)/LOOP,field:C.upload(),hand:px,bird:bp,builds:prog});rec.n++}
 requestAnimationFrame(frame);
 window.__world={P,C,hand,bird,rec,start,BOAT,get leap(){return leap},get clock(){return clock},get level(){return level},get allAt(){return allAt},get audio(){return ax&amp;&amp;{state:ax.state,on:!!snd}},tap:()=&gt;{const a=ax.createAnalyser();a.fftSize=8192;master.connect(a);return()=&gt;{const d=new Float32Array(8192);a.getFloatTimeDomainData(d);return Math.sqrt(d.reduce((s,v)=&gt;s+v*v,0)/8192)}}};
 })();
