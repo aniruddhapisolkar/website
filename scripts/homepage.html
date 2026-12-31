@@ -461,22 +461,22 @@ function rockColour(p,n,jl=.018){const m=noise(p[0]*1.1,p[1]*1.6,p[2]*1.1)*.5+.5
  return[L,D,ao]}
 
 // ================= SEA =================
-const seaEdge=a=&gt;{const c=Math.cos(a),s=Math.sin(a);return 1/Math.hypot(c/(c&lt;0?7.1:7.05),s/(s&gt;0?5.65:4.9))*(1+.075*noise(c*1.7+3,s*1.7+1)+.07*noise(c*3.6,s*3.6+8))};
+const SEA_SCALE=1.16;const seaEdge=a=&gt;{const c=Math.cos(a),s=Math.sin(a);return SEA_SCALE/Math.hypot(c/(c&lt;0?7.1:7.05),s/(s&gt;0?5.65:4.9))*(1+.075*noise(c*1.7+3,s*1.7+1)+.07*noise(c*3.6,s*3.6+8))};
 function buildSea(){const M=meshes.sea=new Mesh(K.WATER),nr=46,na=110;
  const col=(x,z,jl=0)=&gt;{const d=rockSD(x,0,z),sh=1-sst(.05,1.15,d+noise(x*1.4,z*1.4)*.3),m=clamp(.5+.6*fbm(x*.42+2,z*1.25)+.12*noise(x*2,z*5));
   let L=ramp(PAL.seaL,m,jl),D=ramp(PAL.seaS,m,jl);if(sh&gt;0){L=V.mix(L,ramp(PAL.shoalL,m,jl),sh*.85);D=V.mix(D,ramp(PAL.shoalS,m,jl),sh*.8)}return[L,D,d]};
  for(let i=0;i&lt;=nr;i++)for(let j=0;j&lt;=na;j++){const a=j/na*TAU,r=seaEdge(a)*.86*(i/nr)*(1+.03*noise(j*.9,1)),x=Math.cos(a)*r,z=Math.sin(a)*r,c=col(x,z);M.vert([x,-.03,z],[0,1,0],c[0],c[1])}
  for(let i=0;i&lt;nr;i++)for(let j=0;j&lt;na;j++){const a=i*(na+1)+j,b=a+na+1;M.i.push(a,b,a+1,a+1,b,b+1)}
- const S=strokes.sea=new Strokes(K.WATER,90000);
+ const S=strokes.sea=new Strokes(K.WATER,140000);
  const flow=(x,z)=&gt;{const e=.08,d=rockSD(x,0,z),gx=rockSD(x+e,0,z)-rockSD(x-e,0,z),gz=rockSD(x,0,z+e)-rockSD(x,0,z-e);let t=V.norm([-gz,0,gx]);if(t[0]&lt;0)t=V.mul(t,-1);
   const k=(1-sst(.15,1.3,d))*.85,a=noise(x*.35,z*.5)*.42-.05;return V.norm(V.mix([Math.cos(a),0,Math.sin(a)],t,k))};
  const pass=(N,len,wid,lay,rim,jl)=&gt;{for(let i=0;i&lt;N;i++){const a=R()*TAU,q=Math.sqrt(R())*rim,e=seaEdge(a),r=q*e,x=Math.cos(a)*r,z=Math.sin(a)*r;
   if(q&gt;.88&amp;&amp;R()&lt;(q-.88)/(rim-.88)*.92)continue;const c=col(x,z,jl);if(c[2]&lt;-.1)continue;
   if(V.dot([x,0,z],VIEW.z)&lt;-1&amp;&amp;false)continue;const t=flow(x,z),k=mix(.6,1.5,R());
   S.add([x,0,z],[0,1,0],V.norm(V.mad(t,rdir(),.05)),len*k*(c[2]&lt;.4?.6:1)*(q&gt;.93?rr(.5,1.7):1),wid*mix(.7,1.3,R())*(q&gt;.93?rr(.5,1.5):1),c[0],c[1],{layer:lay+R()*.25,h:.65,face:.25,curve:gauss()*.45})}};
- pass(23000,.75,.15,0,1.0,.014);pass(43000,.46,.08,.3,1.05,.02);pass(28000,.27,.04,.6,1.03,.03);
+ pass(31000,.75,.15,0,1.0,.014);pass(58000,.46,.08,.3,1.05,.02);pass(38000,.27,.04,.6,1.03,.03);
  // calm light catching the crests
- for(let i=0;i&lt;2600;i++){const a=R()*TAU,r=Math.sqrt(R())*.93*seaEdge(a),x=Math.cos(a)*r,z=Math.sin(a)*r;if(noise(x*.55+5,z*2.1)&lt;.28||rockSD(x,0,z)&lt;.3)continue;
+ for(let i=0;i&lt;3500;i++){const a=R()*TAU,r=Math.sqrt(R())*.93*seaEdge(a),x=Math.cos(a)*r,z=Math.sin(a)*r;if(noise(x*.55+5,z*2.1)&lt;.28||rockSD(x,0,z)&lt;.3)continue;
   S.add([x,.004,z],[0,1,0],flow(x,z),rr(.14,.5),rr(.018,.04),ramp([&#x27;#C9E0D2&#x27;,&#x27;#E9EFDC&#x27;],R()),ramp([&#x27;#6C97B8&#x27;,&#x27;#7DA6C0&#x27;],R()),{layer:.95,h:.9,face:.25})}
  // foam where water meets stone: broken, thicker on the windward side
  const Fm=strokes.foam=new Strokes(K.FOAM,24000);let n=0;for(let g=0;g&lt;400000&amp;&amp;n&lt;15000;g++){const x=rr(-4.9,4.9),z=rr(-2.9,3),d=rockSD(x,.03,z);if(d&lt;-.05||d&gt;.75)continue;
