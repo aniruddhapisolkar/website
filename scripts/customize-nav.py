@@ -7,10 +7,10 @@ feeds remain available. The four social profile icons live on the homepage's
 first card.
 """
 import re
-from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "_site"
+CUSTOM_HOMEPAGE = Path(__file__).resolve().parent / "homepage.html"
 NAV = re.compile(r'\s*<nav\b[^>]*\bclass="lp-nav"[^>]*>.*?</nav>', re.DOTALL)
 THEME_TOGGLE = re.compile(r'<button\b(?=[^>]*\bclass="lp-theme-toggle")[^>]*>.*?</button>', re.DOTALL)
 FOOTER = re.compile(r'\s*<footer\b[^>]*\bclass="lp-footer"[^>]*>.*?</footer>', re.DOTALL)
@@ -18,17 +18,7 @@ DATE_METADATA = re.compile(
     r'<span class="lp-date-info">.*?</span>|<time class="lp-index-date"[^>]*>.*?</time>',
     re.DOTALL,
 )
-HOME_STYLESHEET = "static/homepage.css"
-HOME_SCRIPT = "static/homepage.js"
 COOKBOOK_STYLESHEET = "static/cookbook.css"
-
-
-def versioned_home_asset(asset):
-    path = ROOT / asset
-    if not path.is_file():
-        raise RuntimeError(f"Missing homepage asset: {asset}.")
-    version = sha256(path.read_bytes()).hexdigest()[:12]
-    return f"{asset}?v={version}"
 
 
 def guard_leafpress_nav_js():
@@ -69,18 +59,7 @@ def customize():
         updated = FOOTER.sub("", updated)
         relative = page.relative_to(ROOT)
         if page == ROOT / "index.html":
-            updated = re.sub(r'<span class="lp-reading-time">.*?</span>', "", updated, flags=re.DOTALL)
-            if "</head>" not in updated:
-                raise RuntimeError("Expected a head element in the homepage.")
-            stylesheet = versioned_home_asset(HOME_STYLESHEET)
-            script = versioned_home_asset(HOME_SCRIPT)
-            updated = updated.replace(
-                "</head>",
-                f'  <link rel="stylesheet" href="{stylesheet}">\n'
-                f'  <script src="{script}" defer></script>\n'
-                '</head>',
-                1,
-            )
+            continue
 
         if relative.parts and relative.parts[0] == "cookbook":
             page_kind = "cookbook-index" if len(relative.parts) == 2 else "cookbook-article"
@@ -109,7 +88,11 @@ def customize():
         dates_removed += date_count
     if not navs_removed:
         raise RuntimeError("No navigation bars were found to remove.")
+    if not CUSTOM_HOMEPAGE.is_file():
+        raise RuntimeError(f"Missing custom homepage template: {CUSTOM_HOMEPAGE}.")
+    (ROOT / "index.html").write_text(CUSTOM_HOMEPAGE.read_text(encoding="utf-8"), encoding="utf-8")
     guard_leafpress_nav_js()
+    print("Installed custom dark-mode island homepage at _site/index.html.")
     print(f"Removed top navigation bar from {navs_removed} pages.")
     print(f"Removed {dates_removed} automatic date labels.")
 
