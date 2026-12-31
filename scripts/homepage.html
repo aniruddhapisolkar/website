@@ -1424,12 +1424,12 @@ window.__world={P,C,hand,bird,rec,start,BOAT,get leap(){return leap},get clock()
 "></iframe></main>
 
 <footer>
-  <time aria-label="Current Pacific time"></time>
+  <time aria-label="Current Central time"></time>
   <button id="sound" type="button" aria-label="Mute sound" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6H4L7 3V13L4 10H2Z"/><path class="on" d="M10 5.5Q12 8 10 10.5M12 3Q16 8 12 13"/><path class="off" d="M10 6L14 10M14 6L10 10"/></svg></button>
 </footer>
 
 <script>
-const format=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const format=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function update(){document.querySelector('time').textContent=format.format(new Date())}
 update();setInterval(update,1000);
 const sound=document.querySelector('#sound'),copy=document.querySelector('#copy');
