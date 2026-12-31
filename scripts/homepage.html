@@ -1028,7 +1028,7 @@ class Canopy{constructor(){const n=NX*NY;this.ox=new Float32Array(n);this.oy=new
 &lt;script&gt;// ---------- WebGL2: every mark is an instanced brushstroke ----------
 const GLSL_COMMON=`#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;precision highp sampler2DShadow;
-uniform mat4 uVP,uSVP;uniform vec3 uSun,uEye,uRight,uUp,uC;uniform float uT;uniform vec4 uLeap,uFlight,uBoat;uniform vec3 uBird,uPost,uBow;uniform int uKind;uniform sampler2D uField;uniform sampler2D uShadow;
+uniform mat4 uVP,uSVP;uniform vec3 uSun,uEye,uRight,uUp,uC;uniform float uT;uniform vec4 uLeap,uLeap2,uFlight,uBoat;uniform vec3 uBird,uPost,uBow;uniform int uKind;uniform sampler2D uField;uniform sampler2D uShadow;
 const float TAU=6.2831853;
 float sun(vec3 p,float rad){vec4 q=uSVP*vec4(p,1.);vec3 s=q.xyz*.5+.5;float a=0.;
  for(int i=0;i&lt;16;i++){float f=(float(i)+.5)/16.;float r=sqrt(f)*rad,t=float(i)*2.39996;a+=smoothstep(-.0012,.0012,texture(uShadow,s.xy+vec2(cos(t),sin(t))*r).r-s.z+.0022);}return a/16.;}
@@ -1110,20 +1110,26 @@ void main(){
  len*=fade;wid*=fade;
  }else{
  vec3 origin=vec3(uLeap.z,.08,uLeap.w);
+ float dx=uLeap2.x,dz=uLeap2.y,peakH=uLeap2.z,dur=uLeap2.w;
+ vec2 hvec=vec2(dx,dz);float hlen=max(length(hvec),1e-4);vec2 hdir=hvec/hlen;
  if(aP.w== -1.){
- float f=age/.84;
- float slope=4.6*(1.-2.*f);
- vec2 forward=normalize(vec2(2.25*dir,slope)),up=vec2(-forward.y*dir,forward.x*dir);
- p.xy=forward*p.x+up*(p.y+aAn.x*.071*sin(age*36.));
- t.xy=forward*t.x+up*t.y;
- p+=origin+vec3(dir*2.25*f,4.6*f*(1.-f),0.);
- if(age&lt;-.12||age&gt;.97||p.y&lt;.045||(inBoatHull(p.xz,.25)&amp;&amp;p.y&lt;1.6)){gl_Position=vec4(2.,2.,2.,1.);return;}
+ float f=age/dur;
+ float slope=peakH*(1.-2.*f);
+ vec3 fwd=normalize(vec3(dx,slope,dz));
+ vec3 side=normalize(vec3(-hdir.y,0.,hdir.x));
+ vec3 upv=normalize(cross(side,fwd));
+ float wag=aAn.x*.071*sin(age*36.);
+ float pxL=p.x,pyL=p.y,pzL=p.z;
+ p=fwd*pxL+upv*pyL+side*(pzL+wag);
+ t=normalize(fwd*t.x+upv*t.y+side*t.z);
+ p+=origin+vec3(dx*f,peakH*f*(1.-f),dz*f);
+ if(age&lt;-.12*dur||age&gt;dur*1.16||p.y&lt;.045||(inBoatHull(p.xz,.25)&amp;&amp;p.y&lt;1.6)){gl_Position=vec4(2.,2.,2.,1.);return;}
  }else{
- float e=aAn.x,h=age-.84*e-ph+.045,size=.66+.34*e;
- origin.x+=dir*2.25*e;
+ float e=aAn.x,h=age-dur*e-ph+.045,size=.66+.34*e;
+ origin.xz+=hvec*e;
  if(h&lt;0.||h&gt;1.24){gl_Position=vec4(2.,2.,2.,1.);return;}
  if(aP.w== -3.){
- p*=size;p.x+=dir*.57;p*=h;p.y-=6.2*h*h;
+ p*=size;p.xz+=hdir*.57;p*=h;p.y-=6.2*h*h;
  if(p.y&lt;0.){gl_Position=vec4(2.,2.,2.,1.);return;}
  t=normalize(vec3(p.x,p.y-6.2*h*h+.001,p.z));wid*=size;
  }else{
@@ -1248,7 +1254,7 @@ class Painter{constructor(canvas,clear=false){this.clear=clear;const gl=this.gl=
   const ms=this.ms=gl.createFramebuffer();bin.push(()=&gt;gl.deleteFramebuffer(ms));gl.bindFramebuffer(gl.FRAMEBUFFER,this.ms);[gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1].forEach(a=&gt;gl.framebufferRenderbuffer(gl.FRAMEBUFFER,a,gl.RENDERBUFFER,rb(gl.RGBA8)));gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb(gl.DEPTH_COMPONENT24));
   const tx=()=&gt;{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,w,hh);this.tp(gl.LINEAR);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);bin.push(()=&gt;{gl.deleteTexture(t);gl.deleteFramebuffer(f)});return{t,f}};
   this.a=tx();this.h=tx();this.c=tx()}
- common(P,o){const gl=this.gl,u=P.u;gl.useProgram(P.p);gl.uniformMatrix4fv(u.uVP,false,this.vp);gl.uniformMatrix4fv(u.uSVP,false,this.svp);gl.uniform3fv(u.uSun,SUN);u.uEye&amp;&amp;gl.uniform3fv(u.uEye,CAM.eye);u.uRight&amp;&amp;gl.uniform3fv(u.uRight,VIEW.x);u.uUp&amp;&amp;gl.uniform3fv(u.uUp,VIEW.y);u.uC&amp;&amp;gl.uniform3fv(u.uC,TREE_C);gl.uniform1f(u.uT,o.t);if(u.uLeap){gl.uniform4fv(u.uLeap,o.leap);gl.uniform4fv(u.uFlight,o.flight)}u.uBird&amp;&amp;gl.uniform3fv(u.uBird,o.bird||[0,0,0]);u.uBoat&amp;&amp;gl.uniform4f(u.uBoat,BOAT.x,0,BOAT.z,BOAT.yaw);u.uPost&amp;&amp;gl.uniform3fv(u.uPost,BOAT.postW);u.uBow&amp;&amp;gl.uniform3fv(u.uBow,BOAT.bowW);gl.uniform1f(u.uBuild,o.build??1);
+ common(P,o){const gl=this.gl,u=P.u;gl.useProgram(P.p);gl.uniformMatrix4fv(u.uVP,false,this.vp);gl.uniformMatrix4fv(u.uSVP,false,this.svp);gl.uniform3fv(u.uSun,SUN);u.uEye&amp;&amp;gl.uniform3fv(u.uEye,CAM.eye);u.uRight&amp;&amp;gl.uniform3fv(u.uRight,VIEW.x);u.uUp&amp;&amp;gl.uniform3fv(u.uUp,VIEW.y);u.uC&amp;&amp;gl.uniform3fv(u.uC,TREE_C);gl.uniform1f(u.uT,o.t);if(u.uLeap){gl.uniform4fv(u.uLeap,o.leap);u.uLeap2&amp;&amp;gl.uniform4fv(u.uLeap2,o.leap2);gl.uniform4fv(u.uFlight,o.flight)}u.uBird&amp;&amp;gl.uniform3fv(u.uBird,o.bird||[0,0,0]);u.uBoat&amp;&amp;gl.uniform4f(u.uBoat,BOAT.x,0,BOAT.z,BOAT.yaw);u.uPost&amp;&amp;gl.uniform3fv(u.uPost,BOAT.postW);u.uBow&amp;&amp;gl.uniform3fv(u.uBow,BOAT.bowW);gl.uniform1f(u.uBuild,o.build??1);
   gl.uniform1i(u.uDepth,o.depth?1:0);u.uField&amp;&amp;gl.uniform1i(u.uField,1);u.uShadow&amp;&amp;gl.uniform1i(u.uShadow,2);u.uBrush&amp;&amp;gl.uniform1i(u.uBrush,3)}
  frame(o){const gl=this.gl;const pj=persp(CAM.fov,10,60),F=window.PW_SQ?PW_SQ(this.w,this.hh):{s:this.mn,x:this.w/2,y:this.hh/2};this.sq=F.s;pj[0]*=F.s/this.w;pj[5]*=F.s/this.hh;pj[8]=-(2*F.x/this.w-1);pj[9]=-(1-2*F.y/this.hh);this.vp=mul4(pj,VIEW.m);if(o.field){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,this.field);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,NX,NY,gl.RGBA,gl.FLOAT,o.field)}
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,this.field);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D_ARRAY,this.brush);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
@@ -1391,10 +1397,10 @@ function listen(){if(!ax||ax.state!==&#x27;running&#x27;||!stuff)return;const t=
   if(e&gt;.11&amp;&amp;clock&gt;creakAt){snd.creak(t,.55,clamp(hand.x/4,-.6,.6));creakAt=clock+5+Math.random()*3}
   if(bird.open&gt;.6&amp;&amp;!bird.shown){bird.shown=true;snd.feathers(t+.15,1)}if(bird.open&lt;.1)bird.shown=false}}
 let jumpAt=14+Math.random()*6,flyAt=25+Math.random()*8,flightDir=Math.random()&lt;.5?-1:1;
-let leap=[-10,1,0,4],flight=[-10,1,0,0],hit=false;
+let leap=[-10,1,0,4],leap2=[2.25,0,4.6,.84],flight=[-10,1,0,0],hit=false;
 function splash(entry){
  if(!snd||!ax||ax.state!==&#x27;running&#x27;||muted)return;
- const t=ax.currentTime+.005,pan=clamp((leap[2]+(entry?2.25*leap[1]:0))*.13,-.82,.82);
+ const t=ax.currentTime+.005,pan=clamp((leap[2]+(entry?leap2[0]:0))*.12,-.85,.85);
  if(!entry){
   // Crisp breach / surface break: quick upward water-parting swish + soft spray + light tail drips
   snd.sweep(t,280,680,.9,.16,.13,snd.brown,pan);
@@ -1427,29 +1433,39 @@ function splash(entry){
 function segDist2(ax,az,bx,bz,px,pz){
  const dx=bx-ax,dz=bz-az,l2=dx*dx+dz*dz||1,t=clamp(((px-ax)*dx+(pz-az)*dz)/l2);
  return Math.hypot(px-(ax+t*dx),pz-(az+t*dz))}
-function leapClear(dir,x0,z){
- const x1=x0+dir*2.25,bowX=BOAT.bowW[0],bowZ=BOAT.bowW[2];
+function leapClear(x0,z0,dx,dz){
+ const x1=x0+dx,z1=z0+dz,len=Math.hypot(dx,dz)||1,hx=dx/len,hz=dz/len,bowX=BOAT.bowW[0],bowZ=BOAT.bowW[2];
  // keep full jump arc, splash spray, and expanding ripples strictly clear of the 2x boat hull
- if(segDist2(x0,z,x1,z,BOAT.x,BOAT.z)&lt;2.45)return false;
- if(Math.hypot(x0-BOAT.x,z-BOAT.z)&lt;2.55||Math.hypot(x1-BOAT.x,z-BOAT.z)&lt;2.55)return false;
- if(Math.hypot(x0+dir*.40-BOAT.x,z-BOAT.z)&lt;2.55||Math.hypot(x1+dir*.40-BOAT.x,z-BOAT.z)&lt;2.55)return false;
+ if(segDist2(x0,z0,x1,z1,BOAT.x,BOAT.z)&lt;2.45)return false;
+ if(Math.hypot(x0-BOAT.x,z0-BOAT.z)&lt;2.55||Math.hypot(x1-BOAT.x,z1-BOAT.z)&lt;2.55)return false;
+ if(Math.hypot(x0+hx*.40-BOAT.x,z0+hz*.40-BOAT.z)&lt;2.55||Math.hypot(x1+hx*.40-BOAT.x,z1+hz*.40-BOAT.z)&lt;2.55)return false;
  // also stay clear of the mooring post and leash line
- if(segDist2(BOAT.px,BOAT.pz,bowX,bowZ,x0,z)&lt;1.20||segDist2(BOAT.px,BOAT.pz,bowX,bowZ,x1,z)&lt;1.20)return false;
+ if(segDist2(BOAT.px,BOAT.pz,bowX,bowZ,x0,z0)&lt;1.20||segDist2(BOAT.px,BOAT.pz,bowX,bowZ,x1,z1)&lt;1.20)return false;
+ if(segDist2(x0,z0,x1,z1,BOAT.px,BOAT.pz)&lt;1.25)return false;
  // stay in open painted water away from rock and inside seaEdge
- for(let i=0;i&lt;=4;i++){const x=mix(x0,x1,i/4);if(rockSD(x,.08,z)&lt;.55||Math.hypot(x,z)/seaEdge(Math.atan2(z,x))&gt;.88)return false}
+ for(let i=0;i&lt;=8;i++){const t=i/8,x=mix(x0,x1,t),z=mix(z0,z1,t);if(rockSD(x,.08,z)&lt;.55||Math.hypot(x,z)/seaEdge(Math.atan2(z,x))&gt;.87)return false}
+ // keep jump visually unobstructed (not hidden directly behind the island rock/crown center)
+ if((z0&lt;-.5&amp;&amp;Math.abs(x0)&lt;4.2)||(z1&lt;-.5&amp;&amp;Math.abs(x1)&lt;4.2))return false;
  return true}
 function visits(){
  if(clock&gt;=jumpAt){
- let pick=null;
- for(let k=0;k&lt;64;k++){
-  const dir=Math.random()&lt;.5?1:-1;
-  const cx=k&lt;24?(Math.random()-.5)*3.8:-2.0+(Math.random()-.5)*2.8;
-  const x0=cx-dir*1.125,z=3.23+Math.random()*.92;
-  if(leapClear(dir,x0,z)){pick=[0,dir,x0,z];break}}
- if(!pick){const d=Math.random()&lt;.5?1:-1;pick=[0,d,-2.05-d*1.125,3.62]}
- leap=pick;
- jumpAt=clock+25+25*Math.random();hit=false;splash(false)}
- if(leap[0]&gt;=0){leap[0]+=Math.min(lastDt,.1);if(!hit&amp;&amp;leap[0]&gt;=.79){hit=true;splash(true)}if(leap[0]&gt;2.55)leap[0]=-10}
+ let pick=null,pick2=null;
+ for(let k=0;k&lt;120;k++){
+  const a=Math.random()*seaEdge(0)*0+Math.random()*Math.PI*2;
+  const r=(.52+Math.random()*.32)*seaEdge(a);
+  const cx=Math.cos(a)*r,cz=Math.sin(a)*r;
+  // random direction (any angle!), varied length, varied arc height &amp; duration
+  const th=Math.random()*Math.PI*2,dist=1.45+Math.random()*1.85;
+  const dx=Math.cos(th)*dist,dz=Math.sin(th)*dist;
+  const x0=cx-dx*.5,z0=cz-dz*.5;
+  if(cz&lt;1.0&amp;&amp;Math.abs(cx)&lt;5.2)continue; // favor visible front &amp; flank seas
+  if(leapClear(x0,z0,dx,dz)){
+   const peakH=3.0+Math.random()*2.8,dur=.62+Math.random()*.46;
+   pick=[0,dx&gt;=0?1:-1,x0,z0];pick2=[dx,dz,peakH,dur];break}}
+ if(!pick){const d=Math.random()&lt;.5?1:-1;pick=[0,d,-2.2-d*1.1,3.75];pick2=[d*2.2,0,4.5,.84]}
+ leap=pick;leap2=pick2;
+ jumpAt=clock+12+Math.random()*26;hit=false;splash(false)}
+ if(leap[0]&gt;=0){leap[0]+=Math.min(lastDt,.1);if(!hit&amp;&amp;leap[0]&gt;=leap2[3]*.94){hit=true;splash(true)}if(leap[0]&gt;leap2[3]+1.72)leap[0]=-10}
  if(clock&gt;=flyAt){
  flightDir*=-1;flight=[0,flightDir,.28+Math.random()*.8,Math.random()*.4-.2];
  flyAt=clock+40+35*Math.random();if(snd&amp;&amp;ax.state===&#x27;running&#x27;)snd.bird(ax.currentTime+1.6,1,.55,-flightDir*.42)}
@@ -1462,7 +1478,7 @@ function frame(ts){requestAnimationFrame(frame);const raw=(performance.now()-pre
  if(allAt===null&amp;&amp;parts===JOBS.length&amp;&amp;Object.keys(ORDER).every(k=&gt;start[k]!==undefined)){start.egret=Math.max(start.egret,start.leaf+ORDER.leaf[1]);allAt=start.egret}
  moveHand(dt);acc=Math.min(acc+dt,.06);while(acc&gt;=ST){C.step(ST,{x:hand.x,y:hand.y,vx:hand.vx,vy:hand.vy,p:hand.p,r:hand.r,grip:hand.grip,limit:.12});acc-=ST}
  const bp=moveBird(dt);listen();let px=null;if(hand.a&gt;.004&amp;&amp;ghost.on){px=fieldToPx(hand.x,hand.y);const F=window.PW_SQ?PW_SQ(W,H):{s:Math.min(W,H),x:W/2,y:H/2},s=1080/F.s;px=[px[0]+F.x*s-540,px[1]+(H-F.y)*s-540,24,hand.a]}
- visits();P.frame({leap,flight,t:(clock%LOOP)/LOOP,field:C.upload(),hand:px,bird:bp,builds:prog});rec.n++}
+ visits();P.frame({leap,leap2,flight,t:(clock%LOOP)/LOOP,field:C.upload(),hand:px,bird:bp,builds:prog});rec.n++}
 requestAnimationFrame(frame);
 window.__world={P,C,hand,bird,rec,start,BOAT,get leap(){return leap},get clock(){return clock},get level(){return level},get allAt(){return allAt},get audio(){return ax&amp;&amp;{state:ax.state,on:!!snd}},tap:()=&gt;{const a=ax.createAnalyser();a.fftSize=8192;master.connect(a);return()=&gt;{const d=new Float32Array(8192);a.getFloatTimeDomainData(d);return Math.sqrt(d.reduce((s,v)=&gt;s+v*v,0)/8192)}}};
 })();
