@@ -1283,7 +1283,9 @@ class Sound{constructor(ctx,out,stuff=soundStuff()){this.x=ctx;const O=this.out=
  creak(t,v=1,pan=0){for(let i=0;i&lt;7;i++){const a=t+i*.055+Math.sin(i*4)*.012;this.burst(a,330+i*16,16,.05,.10*v*(1-i*.08),null,pan);this.burst(a,790+i*25,18,.035,.05*v,null,pan)}}
  feathers(t,v=1){for(let i=0;i&lt;6;i++)this.burst(t+i*.085,1500+i*60,.8,.075,.035*v*(1-Math.abs(i-2.5)/4),null,.2)}
  lap(t,v,pan){for(let i=0;i&lt;3;i++)this.note2(t+i*.10+.02*Math.sin(t+i),260+90*i+40*Math.sin(t*7+i),v*(1-i*.2),pan)}
- note2(t,f,v,pan){const x=this.x,o=x.createOscillator(),g=x.createGain(),p=x.createStereoPanner();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.55,t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.012*v,t+.012);g.gain.setTargetAtTime(0,t+.02,.022);p.pan.value=pan;o.connect(g);g.connect(p);p.connect(this.out);o.start(t);o.stop(t+.25)}}
+ note2(t,f,v,pan){const x=this.x,o=x.createOscillator(),g=x.createGain(),p=x.createStereoPanner();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.55,t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.012*v,t+.012);g.gain.setTargetAtTime(0,t+.02,.022);p.pan.value=pan;o.connect(g);g.connect(p);p.connect(this.out);o.start(t);o.stop(t+.25)}
+ bubble(t,f0,f1,d,v,pan=0){const x=this.x,o=x.createOscillator(),lp=this.F(&#x27;lowpass&#x27;,Math.min(2800,f1*2.4),.8),g=x.createGain(),p=x.createStereoPanner();o.type=&#x27;sine&#x27;;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.009,d*.18));g.gain.exponentialRampToValueAtTime(.0001,t+d);p.pan.value=pan;o.connect(lp);lp.connect(g);g.connect(p);p.connect(this.out);p.connect(this.rev);o.start(t);o.stop(t+d+.03)}
+ sweep(t,f0,f1,q,d,v,buf,pan=0){const x=this.x,s=x.createBufferSource(),b=this.F(&#x27;bandpass&#x27;,f0,q),g=x.createGain(),p=x.createStereoPanner();s.buffer=buf||this.white;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.014,d*.16));g.gain.exponentialRampToValueAtTime(.0001,t+d);p.pan.value=pan;s.connect(b);b.connect(g);g.connect(p);p.connect(this.out);p.connect(this.rev);s.start(t,(t*1.73)%5);s.stop(t+d+.04)}}
 // ---------- the playable page ----------
 const JOBS=[[&#x27;sea&#x27;],[&#x27;rock&#x27;],[&#x27;leaves&#x27;],[&#x27;turf&#x27;],[&#x27;wood&#x27;],[&#x27;bench&#x27;],[&#x27;egret&#x27;],[&#x27;boat&#x27;]];
 function buildPart(name,send){for(const k in strokes)delete strokes[k];for(const k in meshes)delete meshes[k];R=RNG(SEEDS[name]);PARTS[name]();
@@ -1375,15 +1377,35 @@ let jumpAt=14+Math.random()*6,flyAt=25+Math.random()*8,flightDir=Math.random()&l
 let leap=[-10,1,0,4],flight=[-10,1,0,0],hit=false;
 function splash(entry){
  if(!snd||!ax||ax.state!==&#x27;running&#x27;||muted)return;
- const t=ax.currentTime+.005,v=entry?1:.52,pan=(leap[2]+(entry?2.25*leap[1]:0))*.14;
- snd.burst(t,470,.62,.19,.36*v,null,pan);
- snd.burst(t+.017,1950,.74,.29,.24*v,null,pan);
- snd.burst(t+.067,5200,.6,.36,.102*v,null,pan);
- snd.note2(t,145,3*v,pan);
- for(let i=0;i&lt;22;i++){
- const h=Math.random()*.61;
- snd.burst(t+h,1200+Math.random()*4600,1.5,.042,.083*v*(1-h),null,pan);
- if(i%3===0)snd.note2(t+h,390+Math.random()*720,v*(1-h),pan)}
+ const t=ax.currentTime+.005,pan=clamp((leap[2]+(entry?2.25*leap[1]:0))*.13,-.82,.82);
+ if(!entry){
+  // Crisp breach / surface break: quick upward water-parting swish + soft spray + light tail drips
+  snd.sweep(t,280,680,.9,.16,.13,snd.brown,pan);
+  snd.sweep(t+.01,950,2900,.7,.21,.10,snd.white,pan);
+  snd.burst(t+.025,4200,.65,.18,.045,snd.white,pan);
+  snd.bubble(t+.018,290,540,.065,.038,pan);
+  for(let i=0;i&lt;11;i++){
+   const h=.06+Math.random()*.38,f0=420+Math.random()*540;
+   snd.bubble(t+h,f0,f0*(1.35+Math.random()*.45),.028+Math.random()*.03,.007+.013*(1-h/.46),clamp(pan+(Math.random()-.5)*.16,-1,1));
+  }
+ }else{
+  // Realistic re-entry plop: water slap + Minnaert air-cavity bloop + secondary bubbles + frothy tail &amp; drips
+  snd.sweep(t,420,180,.8,.095,.24,snd.brown,pan);
+  snd.burst(t,820,.55,.16,.16,snd.white,pan);
+  snd.bubble(t+.004,195,125,.032,.11,pan);
+  snd.bubble(t+.032,128,390,.115,.14,pan);
+  snd.sweep(t+.018,1650,760,.65,.42,.11,snd.white,pan);
+  snd.burst(t+.055,3900,.55,.46,.042,snd.white,pan);
+  for(let i=0;i&lt;3;i++){
+   const h=.06+i*.055+Math.random()*.04,f0=260+i*120+Math.random()*140;
+   snd.bubble(t+h,f0,f0*(1.5+Math.random()*.35),.04+Math.random()*.025,.028*(1-i*.22),clamp(pan+(Math.random()-.5)*.12,-1,1));
+  }
+  for(let i=0;i&lt;16;i++){
+   const h=.10+Math.pow(Math.random(),1.4)*.62,fade=1-h/.76,f0=460+Math.random()*780;
+   snd.bubble(t+h,f0,f0*(1.4+Math.random()*.45),.022+Math.random()*.028,.006+.015*fade,clamp(pan+(Math.random()-.5)*.22,-1,1));
+   if(i%2===0)snd.burst(t+h,2100+Math.random()*3600,1.8,.032,.018*fade,snd.white,clamp(pan+(Math.random()-.5)*.2,-1,1));
+  }
+ }
 }
 function segDist2(ax,az,bx,bz,px,pz){
  const dx=bx-ax,dz=bz-az,l2=dx*dx+dz*dz||1,t=clamp(((px-ax)*dx+(pz-az)*dz)/l2);
