@@ -548,7 +548,7 @@ function buildTurf(){const S=strokes.turf=new Strokes(K.STILL,20000),B=strokes.g
 
 // ================= BENCH =================
 function buildBench(){const M=meshes.bench=new Mesh(K.STILL),S=strokes.bench=new Strokes(K.STILL,14000);
- const BS=1.16,O=[1.5,0,.55],yaw=-.26,cy=Math.cos(yaw),sy=Math.sin(yaw);O[1]=Math.min(groundY(1.2,.45),groundY(1.9,.4))+.0;G.bench=O;
+ const BS=1.16,O=[1.60,0,.18],yaw=-.26,cy=Math.cos(yaw),sy=Math.sin(yaw);O[1]=Math.min(groundY(1.15,.20),groundY(2.0,.12),groundY(1.1,.52),groundY(2.05,.38))+.06;G.bench=O;
  const X=[cy,0,sy],Z=[-sy,0,cy],Y=[0,1,0],W=(a,b,c)=&gt;[O[0]+BS*(X[0]*a+Z[0]*c),O[1]+BS*b,O[2]+BS*(X[2]*a+Z[2]*c)];
  const slab=(c,h,o={})=&gt;{h=h.map(q=&gt;q*BS); // box with leaning axis, uneven ends
   const lean=o.lean||0,ax=X,ay=V.norm(V.add(Y,V.mul(Z,-lean))),az=V.norm(V.cross(ax,ay)),C=W(...c),ax2=o.roll?V.norm(V.mad(ax,Y,o.roll)):ax;
@@ -561,7 +561,13 @@ function buildBench(){const M=meshes.bench=new Mesh(K.STILL),S=strokes.bench=new
  const L=.66;
  for(let i=0;i&lt;4;i++)slab([rr(-.012,.012),.34+rr(-.004,.004),.02+i*.092],[L+rr(-.02,.02),.018,.038],{roll:rr(-.008,.008)});
  for(let i=0;i&lt;3;i++)slab([rr(-.012,.012),.47+i*.105,-.075-i*.022],[L+rr(-.02,.02),.04,.016],{lean:.2,roll:rr(-.008,.008)});
- for(const x of[-.54,.54]){slab([x,.35,-.085],[.03,.38,.028],{lean:.2});slab([x,.12,.27],[.03,.2,.028]);slab([x,.295,.12],[.026,.026,.19])}
+ for(const x of[-.54,.54]){
+  const bt=W(x,.73,-.085),bg=groundY(bt[0],bt[2])-.07,bh=(bt[1]-bg)/(2*BS);
+  const ft=W(x,.32,.27),fg=groundY(ft[0],ft[2])-.07,fh=(ft[1]-fg)/(2*BS);
+  slab([x,.73-bh,-.085],[.03,bh,.028],{lean:.2});
+  slab([x,.32-fh,.27],[.03,fh,.028]);
+  slab([x,.295,.12],[.026,.026,.19]);
+ }
 }
 
 // ================= CYPRESS: wood =================
