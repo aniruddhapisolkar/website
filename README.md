@@ -11,3 +11,12 @@ Built with [Leafpress](https://leafpress.in). Everything is edited in GitHub usi
 - External link: `[GitHub](https://github.com)`
 - Image: upload `photo.png` to `static/images/`, then add `![[photo.png]]` in a page.
 - When renaming or deleting pages, update any wiki links pointing to them.
+
+Boilerplate for a new blog article:
+
+```
+---
+title: "Title"
+date: YYYY-MM-DD
+---
+```
