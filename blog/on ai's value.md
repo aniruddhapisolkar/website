@@ -1,5 +1,6 @@
 ---
 title: "On AI's Value"
+date: 2026-11-25
 ---
 
 Wednesday - Nov 25 2026

@@ -1,5 +1,6 @@
 ---
 title: "Engineering Mathematical Learning"
+date: 2026-11-20
 ---
 
 Friday - Nov 20 2026

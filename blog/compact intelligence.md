@@ -1,5 +1,6 @@
 ---
 title: "Compact Intelligence"
+date: 2026-11-23
 ---
 
 Monday - Nov 23 2026

@@ -1,5 +1,6 @@
 ---
 title: "My Predictions for 2027"
+date: 2026-12-16
 ---
 
 Wednesday - Dec 16 2026

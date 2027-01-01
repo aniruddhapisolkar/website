@@ -1,5 +1,6 @@
 ---
 title: "App Modding"
+date: 2026-12-06
 ---
 
 Sunday - Dec 6 2026

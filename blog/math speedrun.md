@@ -1,5 +1,6 @@
 ---
 title: "Speedrunning Linear Algebra & Differential Equations"
+date: 2026-12-29
 ---
 
 Tuesday - Dec 29 2026
