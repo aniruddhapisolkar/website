@@ -46,10 +46,10 @@ Argon (Oct 13) -> Carbon (Nov 10) -> Hydrogen (Nov 12) -> Neon (Nov 18) -> Titan
 
 It makes me think about whether they've achieved RSI already but aren't telling anyone, but we truly don't know. It's entirely possible though; Over the span of this year, it has been primarily OpenAI and Anthropic that are competing in the AI race, releasing their models to outperform each other. Google, meanwhile, was working internally and likely taking a step back to focus on speeding up AI Research, which is a smart move considering their position. OpenAI and Anthropic cannot afford to do that, because their entire business model depends on AI; Google can, because they provide a wider range of services that can keep them afloat, which permits them to focus on achieving RSI. To get back to my point, I believe that *at least one* of the frontier labs (maybe even the ones in China) will figure out RSI and kick off the Intelligence Explosion; 2027 could be a truly pivotal year for AI progress.
 
-Third, (and this is a personal hope), I hope that we will get an open-source, sub 30B AI model that matches or outperforms Anthropic's *Opus 5.5* on any and all STEM tasks. Notice how I was particularly specific with what I want the model to excel in. 30 billion parameters is far too low of a size for a model to store as much information as Opus 5.5 can. But, I believe that we may get an algorithmic breakthrough that allows a sub 30B model to reason and work as effectively and efficiently as Opus 5.5 does, on STEM tasks. The goal is not to teach the model everything, but to teach it how to reason like an expert. If we can do that, we're **golden**.
+Third, (and this is a personal hope), I hope that we will get an open-source, sub 30B AI model that matches or outperforms Anthropic's *Opus 5.5* on any and all STEM tasks. Notice how I was particularly specific with what I want the model to excel in. 30 billion parameters is far too low of a size for a model to store as much information as Opus 5.5 can. But, I believe that we may discover an algorithmic breakthrough that allows a sub 30B model to reason and work as effectively and efficiently as Opus 5.5 does, on STEM tasks. The goal is not to teach the model everything, but to teach it how to reason like an expert.
 
 ***
 
 ### TL;DR
 
-Basically, we're gonna see an acceleration in AI capability across the board. Get some rest this winter break; 2027's gonna be wild 🤘.
+Basically, we're gonna see an acceleration in AI capability across the board. Get some rest this winter break; 2027's gonna be wild.
